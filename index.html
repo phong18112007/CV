@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mai Huy Phong — Portfolio &amp; Web CV</title>
+  <meta name="description" content="Portfolio &amp; Web CV của Mai Huy Phong — Sinh viên năm 2 khoa Công Nghệ Thông Tin tại Đại học Lạc Hồng (LHU). Thiết kế game RPG, vẽ minh họa kỹ thuật số và lập trình." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-mark">MP</span>
+        <span class="brand-text">
+          <span class="brand-name">Mai Huy Phong</span>
+          <span class="brand-sub">Portfolio &amp; Web CV</span>
+        </span>
+      </a>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#skills">Kỹ năng</a></li>
+          <li><a href="#experience">Kinh nghiệm</a></li>
+          <li><a href="#projects">Dự án</a></li>
+          <li><a href="#philosophy">Triết lý sống</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="printCvBtn">In / Lưu PDF</button>
+        <a href="#contact" class="btn btn-primary btn-sm">Liên hệ</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Sinh viên năm 2 · Khoa Công Nghệ Thông Tin — LHU
+          </span>
+          <h1 class="hero-title"><span>Mai Huy Phong</span></h1>
+          <p class="hero-role">IT Student · RPG Game Designer · Digital Illustrator</p>
+          <blockquote class="hero-quote">
+            “Đồng Nai gạo trắng nước trong, ai đi đến đó thì không muốn về” — Biên Hòa, Đồng Nai
+          </blockquote>
+
+          <div class="hero-meta">
+            <span class="meta-pill">🎂 18/11/2007</span>
+            <span class="meta-pill">📍 Biên Hòa - Đồng Nai</span>
+            <span class="meta-pill">🎓 Đại học Lạc Hồng (LHU)</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Xem Dự Án Game</a>
+            <a href="#experience" class="btn btn-secondary">Kinh Nghiệm Làm Việc</a>
+            <button type="button" class="btn btn-secondary" id="heroPrintBtn">Xuất CV (PDF)</button>
+          </div>
+        </div>
+
+        <div class="hero-portrait-card">
+          <div class="hero-portrait-wrap">
+            <img src="assets/img/portrait-formal.png" alt="Ảnh chân dung Mai Huy Phong" />
+            <div class="portrait-badge">
+              <div>
+                <strong>Mai Huy Phong</strong>
+                <span>Biên Hòa · LHU IT Year 2</span>
+              </div>
+              <span class="status-chip">Sẵn sàng hợp tác</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Giới thiệu & Học vấn -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 / Giới thiệu</span>
+            <h2 class="section-title">Thông tin cá nhân &amp; Học vấn</h2>
+          </div>
+          <p class="section-desc">
+            Kết hợp tư duy logic của sinh viên Công nghệ Thông tin cùng nền tảng nghệ thuật thị giác, minh họa nhân vật và thiết kế trò chơi.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card">
+            <div class="about-profile-top">
+              <img src="assets/img/portrait-casual.jpg" alt="Mai Huy Phong" class="avatar-sm" />
+              <div>
+                <h3 style="margin: 0 0 0.2rem;">Hồ sơ cá nhân</h3>
+                <span style="color: var(--text-muted); font-size: 0.9rem;">Sinh viên năm 2 · Khoa Công Nghệ Thông Tin</span>
+              </div>
+            </div>
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-label">Họ &amp; Tên</span>
+                <span class="info-value">Mai Huy Phong</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Ngày sinh</span>
+                <span class="info-value">18 - 11 - 2007</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Quê quán</span>
+                <span class="info-value">Biên Hòa - Đồng Nai</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value"><a href="mailto:maihuyphong9@gmail.com">maihuyphong9@gmail.com</a></span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Số điện thoại</span>
+                <span class="info-value"><a href="tel:0971004749">0971004749</a></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card edu-card">
+            <div>
+              <h3 style="margin: 0 0 1rem;">Quá trình học vấn</h3>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <h4>Đại học Lạc Hồng — LHU</h4>
+                  <p>Sinh viên năm 2 chuyên ngành Công Nghệ Thông Tin. Rèn luyện tư duy logic, lập trình và khả năng thích nghi công nghệ mới.</p>
+                </div>
+                <div class="timeline-item">
+                  <h4>Tiểu học, THCS &amp; THPT</h4>
+                  <p>Đã hoàn thành đầy đủ chương trình giáo dục phổ thông tại địa phương.</p>
+                </div>
+              </div>
+            </div>
+            <div class="edu-logo-box">
+              <img src="assets/img/lhu-logo.png" alt="Logo Đại học Lạc Hồng - Powered by Arizona State University" />
+            </div>
+          </article>
+        </div>
+
+        <div class="hobbies-grid">
+          <div class="hobby-card">
+            <img src="assets/img/tool-krita.png" alt="Krita" class="hobby-icon" />
+            <div>
+              <strong>Vẽ tranh kỹ thuật số</strong>
+              <span>Sử dụng Krita sáng tác</span>
+            </div>
+          </div>
+          <div class="hobby-card">
+            <div class="hobby-icon-svg" aria-hidden="true">✏️</div>
+            <div>
+              <strong>Vẽ tranh thủ công</strong>
+              <span>Minh họa &amp; phác thảo</span>
+            </div>
+          </div>
+          <div class="hobby-card">
+            <img src="assets/img/tool-rpgmaker.png" alt="RPG Maker MV" class="hobby-icon" />
+            <div>
+              <strong>Thiết kế Game</strong>
+              <span>RPG Pixel &amp; cơ chế chơi</span>
+            </div>
+          </div>
+          <div class="hobby-card">
+            <img src="assets/img/tool-vocaloid.png" alt="Vocaloid / Synthesizer V" class="hobby-icon" />
+            <div>
+              <strong>Nghe nhạc &amp; Dựng MV</strong>
+              <span>Krita &amp; Synthesizer V</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kỹ năng & Định hướng -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 / Kỹ năng</span>
+            <h2 class="section-title">Năng lực chuyên môn &amp; Công cụ</h2>
+          </div>
+          <p class="section-desc">
+            Là một sinh viên khoa Công Nghệ Thông Tin, các kỹ năng xoay quanh tư duy logic, lập trình nền tảng và thích nghi linh hoạt với kỷ nguyên số.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card">
+            <h3 class="skill-cat-title">💻 Lập trình &amp; Công nghệ</h3>
+            <div class="tag-list">
+              <span class="tag highlight">HTML</span>
+              <span class="tag highlight">Java</span>
+              <span class="tag highlight">C++</span>
+              <span class="tag">RPG Maker MV</span>
+              <span class="tag">Ứng dụng AI trong thời đại số</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="skill-cat-title">🎨 Đồ họa &amp; Âm nhạc</h3>
+            <div class="tag-list">
+              <span class="tag highlight">Krita (Digital Art)</span>
+              <span class="tag highlight">Blender (Cơ bản)</span>
+              <span class="tag">Synthesizer V</span>
+              <span class="tag">Thiết kế nhân vật</span>
+              <span class="tag">Dựng MV âm nhạc</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="skill-cat-title">📊 Tin học &amp; Kỹ năng mềm</h3>
+            <div class="tag-list">
+              <span class="tag">Microsoft Word</span>
+              <span class="tag">Microsoft Excel</span>
+              <span class="tag">Microsoft PowerPoint</span>
+              <span class="tag">Giao tiếp &amp; Làm việc nhóm</span>
+              <span class="tag">Trách nhiệm tiến độ</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="roadmap-banner">
+          <div>
+            <h3>🚀 Định hướng phát triển tương lai</h3>
+            <p>
+              Tiếp tục mở rộng năng lực sang mảng <strong>đồ họa kỹ thuật số 3D</strong> và <strong>dựng hoạt ảnh 2D</strong>. Song song đó, tận dụng khả năng quan sát và tính nghệ thuật để sáng tác, dựng các sản phẩm <strong>MV âm nhạc thương mại</strong> bằng <em>Krita</em> và <em>Synthesizer V</em>.
+            </p>
+          </div>
+          <div class="roadmap-pills">
+            <span class="roadmap-pill">Đồ họa 3D</span>
+            <span class="roadmap-pill">Hoạt ảnh 2D</span>
+            <span class="roadmap-pill">MV Âm nhạc thương mại</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinh nghiệm -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 / Kinh nghiệm</span>
+            <h2 class="section-title">Kinh nghiệm công việc</h2>
+          </div>
+          <p class="section-desc">
+            Thực chiến qua công việc minh họa cho tác giả và hỗ trợ các dự án tự do với tinh thần trách nhiệm cao.
+          </p>
+        </div>
+
+        <div class="exp-grid">
+          <article class="card exp-card">
+            <img src="assets/img/exp-hako.png" alt="Cổng Light Novel Hako.vn" class="exp-logo" />
+            <div>
+              <span class="exp-tag">Minh họa &amp; Bản quyền · Hako.vn</span>
+              <h3>Thiết kế nhân vật &amp; Tranh minh họa</h3>
+              <p>
+                Sử dụng sở thích và kỹ năng mỹ thuật để hỗ trợ các tác giả trong quá trình sản xuất tranh ảnh có bản quyền — cam kết vẽ thủ công, không sử dụng AI không chính thống trên web nhằm nâng cao giá trị tác phẩm.
+              </p>
+            </div>
+          </article>
+
+          <article class="card exp-card">
+            <img src="assets/img/exp-freelancer.png" alt="Freelancer" class="exp-logo contain" />
+            <div>
+              <span class="exp-tag">Freelance · Theo dự án</span>
+              <h3>Hỗ trợ dự án &amp; Công việc tự do</h3>
+              <p>
+                Hỗ trợ nhanh các đội ngũ đang cần nhân lực ngay với thù lao linh hoạt theo từng dự án. Phát huy kỹ năng mềm và giao tiếp tốt; thoải mái về thời gian nhưng luôn giữ trọn trách nhiệm khi đã nhận việc.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dự án -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">04 / Dự án của tôi</span>
+            <h2 class="section-title">Quá trình phát triển dự án Game</h2>
+          </div>
+          <p class="section-desc">
+            Dự án tâm huyết phát triển cùng nhóm bạn ở các vai trò cốt lõi: lên kịch bản, thiết kế cơ chế, minh họa nhân vật, lập trình và kiểm thử.
+          </p>
+        </div>
+
+        <article class="card project-showcase">
+          <div class="project-top">
+            <div>
+              <span class="project-badge">🎮 RPG Pixel · RPG Maker MV v1.6.2</span>
+              <h3 class="project-title">Biên Niên Sử Ánh Sáng</h3>
+              <p class="project-summary">
+                Dự án game thể loại <strong>RPG Pixel</strong> được xây dựng từ kịch bản viết trước khi bắt tay vào gameplay. Điểm thách thức nằm ở việc thiết kế mạch truyện logic, các hệ thống cơ chế và cạm bẫy phức tạp, kết hợp tự vẽ tay nhân vật/hiệu ứng và chỉnh sửa tỉ mỉ các lỗi âm thanh, hiệu ứng.
+              </p>
+              <p class="project-summary" style="color: var(--text-muted); margin-bottom: 0;">
+                Nhóm phát triển gồm những người bạn đảm nhận các vị trí cốt lõi: soạn ý tưởng, lên cơ chế, minh họa nhân vật, viết code &amp; test game nhằm mang lại trải nghiệm trọn vẹn và đủ độ khó thử thách cho game thủ.
+              </p>
+
+              <div class="pipeline" role="tablist" aria-label="Quy trình phát triển game">
+                <button type="button" class="pipe-step active" data-step="0">
+                  <span class="pipe-num">01</span>
+                  <span class="pipe-label">Lên Ý tưởng</span>
+                </button>
+                <button type="button" class="pipe-step" data-step="1">
+                  <span class="pipe-num">02</span>
+                  <span class="pipe-label">Thiết kế Game</span>
+                </button>
+                <button type="button" class="pipe-step" data-step="2">
+                  <span class="pipe-num">03</span>
+                  <span class="pipe-label">Viết Code / Sửa Lỗi</span>
+                </button>
+                <button type="button" class="pipe-step" data-step="3">
+                  <span class="pipe-num">04</span>
+                  <span class="pipe-label">Xuất bản</span>
+                </button>
+              </div>
+              <div class="pipe-detail" id="pipelineDetail">
+                Giai đoạn 01 — Lên Ý tưởng: Xây dựng cốt truyện RPG pixel từ kịch bản viết tay, phân tích mạch truyện logic, hệ thống nhiệm vụ chính/phụ và phối hợp cùng các bạn lên cơ chế cốt lõi.
+              </div>
+            </div>
+
+            <div class="gallery-grid">
+              <button type="button" class="gallery-item" aria-label="Xem ảnh màn hình chính Biên Niên Sử Ánh Sáng">
+                <img src="assets/img/project-title.png" alt="Màn hình khởi đầu Biên Niên Sử Ánh Sáng" />
+                <span class="gallery-caption">Màn hình khởi đầu</span>
+              </button>
+              <button type="button" class="gallery-item" aria-label="Xem ảnh gameplay và HUD">
+                <img src="assets/img/project-gameplay.png" alt="Gameplay bản đồ và hệ thống HUD" />
+                <span class="gallery-caption">Gameplay &amp; HUD tùy biến</span>
+              </button>
+              <button type="button" class="gallery-item" aria-label="Xem ảnh mã nguồn JavaScript">
+                <img src="assets/img/project-code.png" alt="Mã nguồn JS quản lý dữ liệu game" />
+                <span class="gallery-caption">Xử lý mã nguồn JS</span>
+              </button>
+              <button type="button" class="gallery-item" aria-label="Xem ảnh thông số dự án">
+                <img src="assets/img/project-overview.png" alt="Bảng thông số triển khai Biên Niên Sử Ánh Sáng" />
+                <span class="gallery-caption">Thông số &amp; Cốt truyện</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Triết lý sống -->
+    <section class="section" id="philosophy">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05 / Triết lý sống</span>
+            <h2 class="section-title">Quan điểm công việc &amp; Quan điểm sống</h2>
+          </div>
+          <p class="section-desc">
+            Kim chỉ nam giúp giữ sự tỉnh táo, lựa chọn đúng công việc phù hợp năng lực và không ngừng thích nghi chủ động.
+          </p>
+        </div>
+
+        <div class="philosophy-grid">
+          <article class="card quote-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-lead">
+              Nỗi sợ thất bại không đáng sợ bằng việc đánh mất cả đời người vào những cuộc rượt đuổi vô nghĩa, không có điểm dừng.
+            </p>
+            <p class="quote-body">
+              Với tôi, việc phải làm điều bản thân không thực sự giỏi thì tốt nhất nên để người có thế mạnh đảm nhận, vì cố thử những việc trái sở trường rất dễ dẫn đến thất bại ngoài dự liệu ngay trên chính công việc của mình. Một công việc thật sự không muốn làm thì dù giỏi đến đâu cũng khó có thể gắn bó lâu dài.
+            </p>
+          </article>
+
+          <article class="card quote-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-lead">
+              Thích nghi là cách duy nhất để sinh tồn trong xã hội hiện đại.
+            </p>
+            <p class="quote-body">
+              Thay vì chỉ thay đổi một cách bị động để tồn tại qua ngày, con người hiện đại cần <strong>thích nghi chủ động để phát triển</strong>:
+            </p>
+            <div class="pillar-list">
+              <div class="pillar">
+                <strong>Linh hoạt về phương pháp:</strong> Sẵn sàng cập nhật công cụ, kỹ năng và góc nhìn mới.
+              </div>
+              <div class="pillar">
+                <strong>Kiên định về giá trị cốt lõi:</strong> Giữ vững đạo đức, mục tiêu sống và bản sắc riêng làm “mỏ neo” để giữ bình tĩnh trước biến động khôn lường của xã hội.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liên hệ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2>Liên hệ với tôi khi bạn có nhu cầu</h2>
+            <p class="contact-sub">
+              Sẵn sàng trao đổi về cơ hội hợp tác dự án IT, thiết kế game RPG, minh họa nhân vật hoặc công việc tự do.
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-row">
+                <div>
+                  <span style="display:block; font-size:0.78rem; color:#64748b;">Số điện thoại</span>
+                  <a href="tel:0971004749">0971004749</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="0971004749">Sao chép SĐT</button>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <span style="display:block; font-size:0.78rem; color:#64748b;">Email</span>
+                  <a href="mailto:maihuyphong9@gmail.com">maihuyphong9@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="maihuyphong9@gmail.com">Sao chép Email</button>
+              </div>
+            </div>
+
+            <p class="scam-note">
+              ⚠️ Lưu ý: (mọi email hay số điện thoại chủ động gọi là lừa đảo, mong mọi người chú ý)
+            </p>
+          </div>
+
+          <div class="contact-visuals">
+            <div class="qr-box">
+              <img src="assets/img/contact-qr.png" alt="Mã QR liên hệ Mai Huy Phong" />
+              <span>Quét mã QR kết nối</span>
+            </div>
+            <img src="assets/img/lhu-logo.png" alt="Đại học Lạc Hồng" class="lhu-footer-logo" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin: 0 0 0.35rem;">© 2026 Mai Huy Phong · Biên Hòa, Đồng Nai</p>
+      <p style="margin: 0;">
+        Nguồn nội dung: <a href="https://sites.google.com/view/portfolio-ca-phong/trang-ch%E1%BB%A7" target="_blank" rel="noopener">Google Site Portfolio của Phong</a>
+        · <a href="https://github.com/phong18112007/CV" target="_blank" rel="noopener">GitHub Repo</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox-inner">
+      <img src="" alt="" id="lightboxImg" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption" style="font-size: 0.92rem; color: var(--text-soft);"></span>
+        <button type="button" class="lightbox-close" id="lightboxClose">Đóng ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
