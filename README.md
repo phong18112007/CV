@@ -11,3 +11,8 @@ Trang web CV & Portfolio cá nhân được thiết kế theo phong cách tối 
   - Sản phẩm MV nhạc bằng Krita & Synthesizer V.
 - **Triết lý sống**: Quan điểm công việc và quan điểm sống thích nghi chủ động.
 - **Liên hệ**: Số điện thoại và email kèm nút sao chép nhanh.
+
+## Nhúng vào Google Sites
+
+1. **Nhúng bằng URL (khuyên dùng)**: Vào Google Sites → **Chèn → Nhúng → Bằng URL** và dán `https://phong18112007.github.io/CV/`.
+2. **Nhúng mã (Embed code)**: Mở tệp [google-site-embed.html](google-site-embed.html), sao chép toàn bộ nội dung và dán vào mục **Chèn → Nhúng → Nhúng mã** trong Google Sites. Tệp này được tạo tự động bằng `python scripts/build_google_site_embed.py`.

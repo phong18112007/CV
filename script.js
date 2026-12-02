@@ -6,6 +6,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('[data-nav]');
   const sections = document.querySelectorAll('section[id], footer[id]');
 
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('is-embedded');
+  }
+
+  // Smooth scroll for internal anchor links (safe inside sandboxed iframes like Google Sites)
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href.length < 2) return;
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   // Toggle mobile navigation drawer
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener('click', () => {
@@ -21,9 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Show compact floating nav when scrolled past the top hero bar
+  // Show compact floating nav when scrolled past hero (skip if iframe is stretched full-height)
   if (floatingNav && heroSection) {
     const toggleFloatingNav = () => {
+      if (window.innerHeight > 1400) {
+        floatingNav.classList.remove('is-visible');
+        return;
+      }
       const heroBottom = heroSection.getBoundingClientRect().bottom;
       if (heroBottom < 180) {
         floatingNav.classList.add('is-visible');
@@ -60,14 +80,40 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // Copy contact details with instant visual feedback
+  // Copy contact details with iframe-safe fallback
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fall through to execCommand fallback inside sandboxed iframes
+      }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  };
+
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-copy');
       if (!text) return;
 
-      try {
-        await navigator.clipboard.writeText(text);
+      const ok = await copyText(text);
+      if (ok) {
         const original = btn.textContent;
         btn.textContent = 'Đã chép';
         btn.classList.add('is-copied');
@@ -75,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.textContent = original;
           btn.classList.remove('is-copied');
         }, 1800);
-      } catch {
+      } else {
         const range = document.createRange();
         const siblingLink = btn.previousElementSibling;
         if (siblingLink) {
@@ -95,9 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (lightbox && lightboxImg && lightboxCaption) {
     const closeLightbox = () => {
-      lightbox.classList.remove('is-open');
+      lightbox.classList.remove('is-open', 'is-stretched');
+      lightbox.style.removeProperty('--lightbox-offset');
       lightbox.setAttribute('aria-hidden', 'true');
-      lightboxImg.src = '';
     };
 
     document.querySelectorAll('[data-lightbox-img]').forEach((trigger) => {
@@ -105,6 +151,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const src = trigger.getAttribute('data-lightbox-img');
         const cap = trigger.getAttribute('data-lightbox-caption') || '';
         if (!src) return;
+
+        // Keep lightbox visible near the clicked card when embedded in a tall stretched iframe
+        if (window.innerHeight > 1400) {
+          const rect = trigger.getBoundingClientRect();
+          const offset = Math.max(24, rect.top - 120);
+          lightbox.style.setProperty('--lightbox-offset', `${offset}px`);
+          lightbox.classList.add('is-stretched');
+        } else {
+          lightbox.classList.remove('is-stretched');
+        }
+
         lightboxImg.src = src;
         lightboxImg.alt = cap;
         lightboxCaption.textContent = cap;

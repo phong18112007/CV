@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mai Huy Phong — Portfolio &amp; CV Cá Nhân</title>
+  <meta
+    name="description"
+    content="Portfolio và CV cá nhân của Mai Huy Phong — Sinh viên năm 2 khoa Công Nghệ Thông Tin tại Đại học Lạc Hồng (LHU). Lập trình, Thiết kế Game RPG Pixel, Đồ họa 2D/3D."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+:root {
+  /* Core Template Monochrome Palette — Calm, Cohesive, Zero Clutter */
+  --bg-canvas: #0e0e0e;
+  --frame-dark: #2c2c2c;
+  --frame-dark-elevated: #232323;
+  --frame-border: rgba(255, 255, 255, 0.08);
+
+  --card-light: #ececec;
+  --card-light-soft: #f5f5f5;
+  --card-light-border: rgba(18, 18, 18, 0.09);
+
+  --ink-dark: #141414;
+  --ink-dark-muted: #575757;
+  --ink-light: #f2f2f2;
+  --ink-light-muted: #a8a8a8;
+
+  --ring-light: #c8c8c8;
+  --pill-dark: #141414;
+
+  --radius-frame: 28px;
+  --radius-card: 22px;
+  --radius-sub: 16px;
+  --radius-pill: 999px;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --shadow-frame: 0 28px 60px rgba(0, 0, 0, 0.45);
+  --shadow-badge: 0 14px 32px rgba(0, 0, 0, 0.28);
+  --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-light);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Subtle decorative rings on outer dark canvas like the template */
+.bg-rings {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 24px solid rgba(255, 255, 255, 0.045);
+}
+
+.bg-ring--tr {
+  width: 340px;
+  height: 340px;
+  top: -120px;
+  right: -110px;
+}
+
+.bg-ring--bl {
+  width: 300px;
+  height: 300px;
+  bottom: -110px;
+  left: -100px;
+}
+
+/* Floating sticky nav (appears smoothly after scrolling past hero topbar) */
+.floating-nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translate(-50%, -130%);
+  width: min(1120px, calc(100% - 32px));
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.floating-nav.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.floating-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(34, 34, 34, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.floating-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+.floating-nav__brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.floating-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.85rem;
+  color: var(--ink-light-muted);
+}
+
+.floating-nav__links a {
+  transition: color var(--transition);
+}
+
+.floating-nav__links a:hover,
+.floating-nav__links a.is-active {
+  color: var(--ink-light);
+  font-weight: 600;
+}
+
+/* Main Shell */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Dark Frame Container (Template Core Shell) */
+.dark-frame {
+  background: var(--frame-dark);
+  border: 1px solid var(--frame-border);
+  border-radius: var(--radius-frame);
+  padding: 22px 26px;
+  box-shadow: var(--shadow-frame);
+}
+
+/* Top Bar inside Hero Frame */
+.frame-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4px 4px 20px;
+}
+
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-chip__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.profile-chip__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.profile-chip__handle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+.profile-chip__sub {
+  font-size: 0.74rem;
+  color: var(--ink-light-muted);
+}
+
+.frame-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 0.9rem;
+  color: var(--ink-light-muted);
+}
+
+.frame-nav a {
+  position: relative;
+  padding: 4px 0;
+  transition: color var(--transition);
+}
+
+.frame-nav a:hover,
+.frame-nav a.is-active {
+  color: var(--ink-light);
+  font-weight: 600;
+}
+
+.frame-nav a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: var(--ink-light);
+  border-radius: 2px;
+}
+
+.frame-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Pill Buttons */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.pill-btn:hover {
+  transform: translateY(-1px);
+}
+
+.pill-btn--outline {
+  padding: 9px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--ink-light);
+  background: transparent;
+}
+
+.pill-btn--outline:hover {
+  background: var(--ink-light);
+  color: var(--ink-dark);
+  border-color: var(--ink-light);
+}
+
+.pill-btn--outline-sm {
+  padding: 7px 16px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--ink-light);
+}
+
+.pill-btn--outline-sm:hover {
+  background: var(--ink-light);
+  color: var(--ink-dark);
+}
+
+.pill-btn--outline-muted {
+  padding: 7px 20px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--ink-light);
+}
+
+.pill-btn--outline-muted:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pill-btn--dark {
+  padding: 12px 28px;
+  background: var(--pill-dark);
+  color: var(--ink-light);
+  border: 1px solid var(--pill-dark);
+}
+
+.pill-btn--dark:hover {
+  background: #2b2b2b;
+  border-color: #2b2b2b;
+}
+
+/* Mobile Menu Button & Drawer */
+.menu-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 16px;
+  height: 1.5px;
+  background: var(--ink-light);
+  transition: transform 0.2s ease;
+}
+
+.mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 4px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-drawer.is-open {
+  display: flex;
+}
+
+.mobile-drawer a {
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: var(--ink-light-muted);
+  font-size: 0.92rem;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.mobile-drawer a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-light);
+}
+
+/* Inner Light Card */
+.light-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, #f3f3f3 0%, #ebebeb 55%, #e4e4e4 100%);
+  color: var(--ink-dark);
+}
+
+/* Hero Card Layout */
+.hero-card {
+  padding: 46px 46px 42px;
+}
+
+.hero-card__sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 75% 22%, rgba(255, 255, 255, 0.65), transparent 55%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto minmax(260px, 0.95fr);
+  align-items: center;
+  gap: 34px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-dark-muted);
+  letter-spacing: 0.01em;
+}
+
+.hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink-dark);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-title__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.title-arrow {
+  width: clamp(64px, 7vw, 108px);
+  height: auto;
+  color: var(--ink-dark);
+  flex-shrink: 0;
+}
+
+.hero-quote {
+  margin: 0 0 28px;
+  max-width: 470px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-dark-muted);
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.text-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  border-bottom: 1.5px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.text-link:hover {
+  border-bottom-color: var(--ink-dark);
+}
+
+/* Middle Square-Bullet Column (Matches template date/time/zoom column) */
+.hero-specs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.hero-specs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sq-bullet {
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--ink-dark);
+  flex-shrink: 0;
+}
+
+.sq-bullet--light {
+  background: var(--ink-light);
+}
+
+.hero-specs strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  line-height: 1.3;
+}
+
+.hero-specs span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-dark-muted);
+}
+
+/* Right Portrait Column with Concentric Ring & Floating Dark Pill */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+}
+
+.ring-backdrop {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 18px solid #cfcfcf;
+  z-index: 0;
+}
+
+.portrait-frame {
+  position: relative;
+  z-index: 1;
+  width: 248px;
+  height: 312px;
+  border-radius: 130px 130px 24px 24px;
+  overflow: hidden;
+  background: #1a1a1a;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.22);
+  border: 4px solid #ffffff;
+}
+
+.portrait-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+}
+
+.speaker-pill {
+  position: absolute;
+  left: -18px;
+  bottom: 24px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border-radius: 16px;
+  background: rgba(18, 18, 18, 0.92);
+  backdrop-filter: blur(10px);
+  color: var(--ink-light);
+  box-shadow: var(--shadow-badge);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.speaker-pill__thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.speaker-pill__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.speaker-pill__text strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.speaker-pill__text span {
+  font-size: 0.72rem;
+  color: var(--ink-light-muted);
+}
+
+/* Bottom Strip inside Dark Frame */
+.frame-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 6px 4px;
+  flex-wrap: wrap;
+}
+
+.frame-bottombar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.meta-cap {
+  color: var(--ink-light-muted);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+}
+
+.meta-val {
+  color: var(--ink-light);
+  font-weight: 600;
+}
+
+/* =====================================================
+   SECTION HEADERS & SHARED CONTENT CARDS
+   ===================================================== */
+.section-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 6px 18px;
+  flex-wrap: wrap;
+}
+
+.section-header-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-index {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-light);
+  flex-shrink: 0;
+}
+
+.section-kicker {
+  margin: 0;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-light-muted);
+}
+
+.section-heading {
+  margin: 2px 0 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+}
+
+.pill-tag {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.78rem;
+  color: var(--ink-light-muted);
+}
+
+.content-card {
+  padding: 32px;
+}
+
+.sub-panel {
+  background: var(--card-light-soft);
+  border: 1px solid var(--card-light-border);
+  border-radius: var(--radius-sub);
+  padding: 22px 24px;
+}
+
+.sub-panel--tall {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sub-panel--compact {
+  height: 100%;
+}
+
+.sub-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sub-panel__head .sq-bullet {
+  margin-top: 0;
+}
+
+.sub-panel__head h3,
+.sub-panel__head h4 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* =====================================================
+   ABOUT SECTION
+   ===================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 22px;
+}
+
+.about-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-list__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.08);
+}
+
+.info-list__row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.info-list dt {
+  font-size: 0.86rem;
+  color: var(--ink-dark-muted);
+}
+
+.info-list dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  text-align: right;
+}
+
+.clean-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clean-timeline li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.clean-timeline__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-dark);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.clean-timeline strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.clean-timeline p {
+  margin: 3px 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-dark-muted);
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mono-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: #e3e3e3;
+  color: var(--ink-dark);
+}
+
+.mono-chip--dark {
+  background: var(--ink-dark);
+  color: var(--ink-light);
+  font-size: 0.76rem;
+}
+
+.lead-copy {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: var(--ink-dark-muted);
+}
+
+.skills-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.07);
+}
+
+.skill-row__label strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.skill-row__label span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-dark-muted);
+}
+
+.skill-badge {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #ebebeb;
+  color: var(--ink-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.direction-box {
+  margin-top: auto;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #1b1b1b;
+  color: var(--ink-light);
+  margin-top: 18px;
+}
+
+.direction-box__title {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-light-muted);
+  font-weight: 600;
+}
+
+.direction-box p:last-child {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #e6e6e6;
+}
+
+/* =====================================================
+   EXPERIENCE SECTION
+   ===================================================== */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.exp-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-light-soft);
+  border: 1px solid var(--card-light-border);
+  border-radius: var(--radius-sub);
+  padding: 26px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.exp-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+}
+
+.exp-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.exp-num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #8a8a8a;
+}
+
+.exp-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.exp-card p {
+  margin: 0 0 22px;
+  font-size: 0.91rem;
+  color: var(--ink-dark-muted);
+  line-height: 1.68;
+}
+
+.exp-card__foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 20, 20, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.exp-card__foot .sq-bullet {
+  margin-top: 0;
+}
+
+/* =====================================================
+   PROJECTS SECTION
+   ===================================================== */
+.project-hero {
+  display: grid;
+  grid-template-columns: 1.45fr 0.9fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.project-hero__intro h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.project-hero__intro p {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--ink-dark-muted);
+  line-height: 1.68;
+}
+
+.project-hero__intro p:last-child {
+  margin-bottom: 0;
+}
+
+.bullet-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.89rem;
+  color: var(--ink-dark);
+  font-weight: 500;
+}
+
+.pipeline-wrap {
+  padding: 22px 24px;
+  border-radius: var(--radius-sub);
+  background: #1b1b1b;
+  color: var(--ink-light);
+  margin-bottom: 20px;
+}
+
+.pipeline-label {
+  margin: 0 0 16px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-light-muted);
+  font-weight: 600;
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pipeline-step {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.pipeline-step__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ink-light);
+  color: var(--ink-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.step-arrow {
+  width: 36px;
+  height: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.pipeline-step h4 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-light);
+}
+
+.pipeline-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-light-muted);
+  line-height: 1.55;
+}
+
+.project-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-secondary__text h4 {
+  margin: 10px 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.project-secondary__text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-dark-muted);
+}
+
+.project-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-block code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.08);
+  color: var(--ink-dark);
+}
+
+.project-divider {
+  border: none;
+  border-top: 1px solid rgba(20, 20, 20, 0.12);
+  margin: 30px 0;
+}
+
+.media-section {
+  margin-top: 6px;
+  margin-bottom: 22px;
+}
+
+.project-block:last-of-type .media-section {
+  margin-bottom: 24px;
+}
+
+.media-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.media-section__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark);
+}
+
+.media-section__hint {
+  font-size: 0.78rem;
+  color: var(--ink-dark-muted);
+}
+
+.media-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.media-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.media-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.media-card {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--card-light-soft);
+  border: 1px solid var(--card-light-border);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.media-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 20, 20, 0.28);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+}
+
+.media-card__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #181818;
+  overflow: hidden;
+  border-bottom: 1px solid var(--card-light-border);
+}
+
+.media-card__thumb--wide {
+  aspect-ratio: 16 / 10;
+}
+
+.media-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.media-card:hover .media-card__thumb img {
+  transform: scale(1.03);
+}
+
+.media-card__cap {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.media-card__cap strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  line-height: 1.3;
+}
+
+.media-card__cap span {
+  font-size: 0.76rem;
+  color: var(--ink-dark-muted);
+  line-height: 1.4;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox__panel {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: min(960px, 100%);
+  max-height: 90vh;
+  background: #1b1b1b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox.is-stretched {
+  align-items: flex-start;
+  padding-top: var(--lightbox-offset, 40px);
+}
+
+.lightbox.is-stretched .lightbox__panel {
+  max-height: 600px;
+}
+
+.lightbox.is-stretched .lightbox__panel img {
+  max-height: 510px;
+}
+
+.lightbox__panel img {
+  max-height: calc(90vh - 86px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.lightbox__panel figcaption {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  text-align: center;
+  padding: 2px 10px 4px;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(18, 18, 18, 0.85);
+  color: var(--ink-light);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.lightbox__close:hover {
+  background: var(--ink-light);
+  color: var(--ink-dark);
+}
+
+/* =====================================================
+   PHILOSOPHY SECTION
+   ===================================================== */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.philosophy-card {
+  background: var(--card-light-soft);
+  border: 1px solid var(--card-light-border);
+  border-radius: var(--radius-sub);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.philosophy-card--dark {
+  background: #1b1b1b;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--ink-light);
+}
+
+.editorial-quote {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--ink-dark);
+  background: rgba(20, 20, 20, 0.04);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink-dark);
+}
+
+.editorial-quote--light {
+  border-left-color: var(--ink-light);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-light);
+}
+
+.philosophy-body {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--ink-dark-muted);
+  line-height: 1.68;
+}
+
+.philosophy-body:last-child {
+  margin-bottom: 0;
+}
+
+.philosophy-body--light {
+  color: #d4d4d4;
+}
+
+.pillar-list {
+  list-style: none;
+  margin: 4px 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pillar-list li {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.pillar-list strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin-bottom: 3px;
+}
+
+.pillar-list span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink-light-muted);
+}
+
+.philosophy-footnote {
+  margin: auto 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-light-muted);
+  font-style: italic;
+}
+
+/* =====================================================
+   CONTACT & FOOTER SECTION
+   ===================================================== */
+.contact-card {
+  padding: 34px 36px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.contact-card__left h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.contact-warning {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-dark-muted);
+  font-style: italic;
+}
+
+.contact-card__right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-item {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--card-light-soft);
+  border: 1px solid var(--card-light-border);
+}
+
+.contact-item__label {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark-muted);
+  margin-bottom: 4px;
+}
+
+.contact-item__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.contact-item__val {
+  font-size: clamp(0.88rem, 3.6vw, 1rem);
+  font-weight: 700;
+  color: var(--ink-dark);
+  overflow-wrap: anywhere;
+}
+
+.copy-btn {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(20, 20, 20, 0.16);
+  background: #ffffff;
+  color: var(--ink-dark);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+  flex-shrink: 0;
+}
+
+.copy-btn:hover,
+.copy-btn.is-copied {
+  background: var(--ink-dark);
+  color: var(--ink-light);
+  border-color: var(--ink-dark);
+}
+
+/* =====================================================
+   RESPONSIVE BREAKPOINTS
+   ===================================================== */
+@media (max-width: 1120px) {
+  .frame-nav {
+    gap: 16px;
+    font-size: 0.85rem;
+  }
+
+  .hero-card {
+    padding: 36px 32px;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-specs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+  }
+
+  .hero-visual {
+    min-height: 290px;
+  }
+
+  .speaker-pill {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10px;
+  }
+
+  .about-grid,
+  .exp-grid,
+  .project-hero,
+  .philosophy-grid,
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-grid,
+  .media-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: calc(100% - 20px);
+    padding: 14px 0 28px;
+    gap: 20px;
+  }
+
+  .dark-frame {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .frame-nav,
+  .floating-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-card,
+  .content-card,
+  .contact-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .ring-backdrop {
+    width: 248px;
+    height: 248px;
+    border-width: 14px;
+  }
+
+  .portrait-frame {
+    width: 210px;
+    height: 266px;
+  }
+
+  .pipeline-grid,
+  .media-grid--4,
+  .media-grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .step-arrow {
+    display: none;
+  }
+
+  .frame-bottombar {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Subtle outer canvas decorative rings matching template -->
+  <div class="bg-rings" aria-hidden="true">
+    <span class="bg-ring bg-ring--tr"></span>
+    <span class="bg-ring bg-ring--bl"></span>
+  </div>
+
+  <!-- Sticky compact navigation when scrolling past hero -->
+  <header class="floating-nav" id="floatingNav" aria-label="Điều hướng nhanh">
+    <div class="floating-nav__inner">
+      <a href="#trang-chu" class="floating-nav__brand">
+        <img src="https://phong18112007.github.io/CV/assets/portrait.jpg" alt="Mai Huy Phong" />
+        <span>@maihuyphong</span>
+      </a>
+      <nav class="floating-nav__links">
+        <a href="#trang-chu" data-nav="trang-chu" class="is-active">Trang chủ</a>
+        <a href="#gioi-thieu" data-nav="gioi-thieu">Giới thiệu</a>
+        <a href="#kinh-nghiem" data-nav="kinh-nghiem">Kinh nghiệm</a>
+        <a href="#du-an" data-nav="du-an">Dự án</a>
+        <a href="#triet-ly-song" data-nav="triet-ly-song">Triết lý sống</a>
+      </nav>
+      <a href="#lien-he" class="pill-btn pill-btn--outline-sm">Liên hệ</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- =====================================================
+         1. TRANG CHỦ (HERO FRAME - TEMPLATE FAITHFUL)
+         ===================================================== -->
+    <section id="trang-chu" class="frame-section">
+      <div class="dark-frame hero-frame">
+        <!-- Top Header inside Dark Frame -->
+        <div class="frame-topbar">
+          <a href="#trang-chu" class="profile-chip">
+            <img
+              src="https://phong18112007.github.io/CV/assets/portrait.jpg"
+              alt="Ảnh đại diện Mai Huy Phong"
+              class="profile-chip__avatar"
+            />
+            <div class="profile-chip__meta">
+              <span class="profile-chip__handle">@maihuyphong</span>
+              <span class="profile-chip__sub">Sinh viên năm 2 • LHU</span>
+            </div>
+          </a>
+
+          <nav class="frame-nav" aria-label="Điều hướng chính">
+            <a href="#trang-chu" class="is-active" data-nav="trang-chu">Trang chủ</a>
+            <a href="#gioi-thieu" data-nav="gioi-thieu">Giới thiệu</a>
+            <a href="#kinh-nghiem" data-nav="kinh-nghiem">Kinh nghiệm</a>
+            <a href="#du-an" data-nav="du-an">Dự án</a>
+            <a href="#triet-ly-song" data-nav="triet-ly-song">Triết lý sống</a>
+          </nav>
+
+          <div class="frame-topbar__actions">
+            <a href="#lien-he" class="pill-btn pill-btn--outline">Liên hệ</a>
+            <button
+              type="button"
+              class="menu-toggle"
+              id="menuToggle"
+              aria-label="Mở menu"
+              aria-expanded="false"
+            >
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer">
+          <a href="#trang-chu">Trang chủ</a>
+          <a href="#gioi-thieu">Giới thiệu bản thân</a>
+          <a href="#kinh-nghiem">Kinh nghiệm</a>
+          <a href="#du-an">Dự án của tôi</a>
+          <a href="#triet-ly-song">Triết lý sống</a>
+          <a href="#lien-he">Liên hệ</a>
+        </div>
+
+        <!-- Inner Light Hero Card -->
+        <div class="light-card hero-card">
+          <div class="hero-card__sheen" aria-hidden="true"></div>
+
+          <div class="hero-grid">
+            <!-- Left Content -->
+            <div class="hero-copy">
+              <p class="eyebrow">Portfolio &amp; CV Cá Nhân</p>
+
+              <h1 class="hero-title">
+                <span class="hero-title__row">
+                  <span>Mai Huy Phong</span>
+                  <svg
+                    class="title-arrow"
+                    viewBox="0 0 110 18"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <line x1="0" y1="9" x2="103" y2="9" stroke="currentColor" stroke-width="2.2" />
+                    <path d="M97 3L106 9L97 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Công Nghệ Thông Tin</span>
+                <span>&amp; Sáng Tạo Số</span>
+              </h1>
+
+              <p class="hero-quote">
+                “Đồng Nai gạo trắng nước trong, ai đi đến đó thì không muốn về” — Sinh viên năm 2 tại Đại học Lạc Hồng (LHU), kết hợp tư duy logic lập trình và nghệ thuật thị giác.
+              </p>
+
+              <div class="hero-cta">
+                <a href="#gioi-thieu" class="pill-btn pill-btn--dark">Khám phá hồ sơ</a>
+                <a href="#du-an" class="text-link">Xem dự án</a>
+              </div>
+            </div>
+
+            <!-- Middle Square-Bullet Metadata Column -->
+            <ul class="hero-specs" aria-label="Thông tin tóm tắt">
+              <li>
+                <span class="sq-bullet" aria-hidden="true"></span>
+                <div>
+                  <strong>18 - 11 - 2007</strong>
+                  <span>Ngày sinh</span>
+                </div>
+              </li>
+              <li>
+                <span class="sq-bullet" aria-hidden="true"></span>
+                <div>
+                  <strong>Biên Hòa - Đồng Nai</strong>
+                  <span>Quê quán</span>
+                </div>
+              </li>
+              <li>
+                <span class="sq-bullet" aria-hidden="true"></span>
+                <div>
+                  <strong>Đại học Lạc Hồng</strong>
+                  <span>Sinh viên năm 2 (LHU)</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Right Portrait with Concentric Ring & Floating Badge -->
+            <div class="hero-visual">
+              <div class="ring-backdrop" aria-hidden="true"></div>
+
+              <div class="portrait-frame">
+                <img
+                  src="https://phong18112007.github.io/CV/assets/portrait.jpg"
+                  alt="Chân dung Mai Huy Phong"
+                  class="portrait-frame__img"
+                />
+              </div>
+
+              <div class="speaker-pill">
+                <img
+                  src="https://phong18112007.github.io/CV/assets/portrait.jpg"
+                  alt=""
+                  class="speaker-pill__thumb"
+                  aria-hidden="true"
+                />
+                <div class="speaker-pill__text">
+                  <strong>Mai Huy Phong</strong>
+                  <span>(LHU • IT &amp; Game RPG)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar inside Hero Dark Frame -->
+        <div class="frame-bottombar">
+          <div class="frame-bottombar__item">
+            <span class="meta-cap">LIÊN HỆ NHANH:</span>
+            <a href="tel:0971004749" class="meta-val">0971 004 749</a>
+          </div>
+
+          <a href="mailto:maihuyphong9@gmail.com" class="pill-btn pill-btn--outline-muted">
+            maihuyphong9@gmail.com
+          </a>
+
+          <div class="frame-bottombar__item frame-bottombar__item--right">
+            <span class="meta-cap">ĐỊNH HƯỚNG:</span>
+            <span class="meta-val">Game RPG &amp; 2D/3D Art</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         2. GIỚI THIỆU BẢN THÂN
+         ===================================================== -->
+    <section id="gioi-thieu" class="frame-section">
+      <div class="dark-frame">
+        <div class="section-header-bar">
+          <div class="section-header-bar__left">
+            <span class="section-index">01</span>
+            <div>
+              <p class="section-kicker">Hồ sơ cá nhân</p>
+              <h2 class="section-heading">Giới Thiệu Bản Thân</h2>
+            </div>
+          </div>
+          <span class="pill-tag">Thông tin • Học vấn • Kỹ năng</span>
+        </div>
+
+        <div class="light-card content-card">
+          <div class="about-grid">
+            <!-- Personal Info & Education -->
+            <div class="about-col">
+              <div class="sub-panel">
+                <div class="sub-panel__head">
+                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <h3>Thông tin cá nhân</h3>
+                </div>
+                <dl class="info-list">
+                  <div class="info-list__row">
+                    <dt>Họ &amp; Tên</dt>
+                    <dd>Mai Huy Phong</dd>
+                  </div>
+                  <div class="info-list__row">
+                    <dt>Ngày sinh</dt>
+                    <dd>18-11-2007</dd>
+                  </div>
+                  <div class="info-list__row">
+                    <dt>Quê quán</dt>
+                    <dd>Biên Hòa - Đồng Nai</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="sub-panel">
+                <div class="sub-panel__head">
+                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <h3>Học vấn</h3>
+                </div>
+                <ul class="clean-timeline">
+                  <li>
+                    <span class="clean-timeline__dot" aria-hidden="true"></span>
+                    <div>
+                      <strong>Hiện tại — Đại học Lạc Hồng (LHU)</strong>
+                      <p>Sinh viên năm 2, chuyên ngành Công Nghệ Thông Tin.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="clean-timeline__dot" aria-hidden="true"></span>
+                    <div>
+                      <strong>Phổ thông</strong>
+                      <p>Đã hoàn thành chương trình Tiểu học, THCS và THPT.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="sub-panel">
+                <div class="sub-panel__head">
+                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <h3>Sở thích</h3>
+                </div>
+                <div class="chip-group">
+                  <span class="mono-chip">Vẽ tranh kỹ thuật số</span>
+                  <span class="mono-chip">Vẽ tranh</span>
+                  <span class="mono-chip">Thiết kế Game</span>
+                  <span class="mono-chip">Nghe nhạc</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skills & Future Direction -->
+            <div class="about-col">
+              <div class="sub-panel sub-panel--tall">
+                <div class="sub-panel__head">
+                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <h3>Kỹ năng &amp; Năng lực</h3>
+                </div>
+                <p class="lead-copy">
+                  Là một sinh viên trong khoa Công Nghệ Thông Tin, các kỹ năng của tôi xoay quanh tư duy logic và khả năng thích nghi với thời đại công nghệ số.
+                </p>
+
+                <div class="skills-stack">
+                  <div class="skill-row">
+                    <div class="skill-row__label">
+                      <strong>Tin học văn phòng</strong>
+                      <span>Word, Excel, PowerPoint</span>
+                    </div>
+                    <span class="skill-badge">Cơ bản</span>
+                  </div>
+
+                  <div class="skill-row">
+                    <div class="skill-row__label">
+                      <strong>Lập trình cơ bản</strong>
+                      <span>HTML, Java, C++</span>
+                    </div>
+                    <span class="skill-badge">Nền tảng IT</span>
+                  </div>
+
+                  <div class="skill-row">
+                    <div class="skill-row__label">
+                      <strong>Đồ họa 3D &amp; Mỹ thuật số</strong>
+                      <span>Blender (mức cơ bản), Krita</span>
+                    </div>
+                    <span class="skill-badge">Sáng tạo</span>
+                  </div>
+
+                  <div class="skill-row">
+                    <div class="skill-row__label">
+                      <strong>Ứng dụng AI &amp; Âm nhạc số</strong>
+                      <span>Tận dụng AI trong thời đại số • Krita &amp; Synthesizer V</span>
+                    </div>
+                    <span class="skill-badge">Thích nghi</span>
+                  </div>
+                </div>
+
+                <div class="direction-box">
+                  <p class="direction-box__title">Định hướng phát triển &amp; Sản phẩm sáng tạo</p>
+                  <p>
+                    Trong tương lai, tôi dự định phát triển kỹ năng sâu hơn nữa để lấn sân sang mảng <strong>đồ họa kỹ thuật số 3D</strong> và <strong>dựng hoạt ảnh 2D</strong>. Bên cạnh đó, tôi tận dụng khả năng quan sát và tính nghệ thuật để sáng tác, dựng các MV nhạc thương mại bằng <strong>Krita</strong> và <strong>Synthesizer V</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. KINH NGHIỆM
+         ===================================================== -->
+    <section id="kinh-nghiem" class="frame-section">
+      <div class="dark-frame">
+        <div class="section-header-bar">
+          <div class="section-header-bar__left">
+            <span class="section-index">02</span>
+            <div>
+              <p class="section-kicker">Thực tiễn &amp; Cộng tác</p>
+              <h2 class="section-heading">Kinh Nghiệm Công Việc</h2>
+            </div>
+          </div>
+          <span class="pill-tag">Sáng tạo có bản quyền • Freelance</span>
+        </div>
+
+        <div class="light-card content-card">
+          <div class="exp-grid">
+            <article class="exp-card">
+              <div class="exp-card__top">
+                <span class="exp-num">01</span>
+                <span class="mono-chip mono-chip--dark">Minh họa &amp; Bản quyền</span>
+              </div>
+              <h3>Thiết kế nhân vật &amp; Tranh minh họa</h3>
+              <p>
+                Sử dụng sở thích và kỹ năng mỹ thuật của bản thân như một công việc ngoài lề để hỗ trợ các tác giả trong quá trình sản xuất tranh ảnh có bản quyền. Cam kết không sử dụng AI không chính thống trên web nhằm bảo vệ và nâng cao giá trị nguyên bản của tác phẩm.
+              </p>
+              <div class="exp-card__foot">
+                <span class="sq-bullet" aria-hidden="true"></span>
+                <span>Tôn trọng bản quyền &amp; giá trị sáng tạo thủ công</span>
+              </div>
+            </article>
+
+            <article class="exp-card">
+              <div class="exp-card__top">
+                <span class="exp-num">02</span>
+                <span class="mono-chip mono-chip--dark">Dự án tự do</span>
+              </div>
+              <h3>Hỗ trợ dự án &amp; Công việc tự do</h3>
+              <p>
+                Hỗ trợ các cá nhân và nhóm đang cần nhân lực kịp thời với mức thù lao linh hoạt theo từng dự án. Đây là môi trường rèn luyện kỹ năng mềm và khả năng giao tiếp hiệu quả cho sinh viên — chủ động về thời gian nhưng luôn giữ trọn trách nhiệm khi đã nhận việc.
+              </p>
+              <div class="exp-card__foot">
+                <span class="sq-bullet" aria-hidden="true"></span>
+                <span>Linh hoạt thời gian • Trách nhiệm cao</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. DỰ ÁN CỦA TÔI
+         ===================================================== -->
+    <section id="du-an" class="frame-section">
+      <div class="dark-frame">
+        <div class="section-header-bar">
+          <div class="section-header-bar__left">
+            <span class="section-index">03</span>
+            <div>
+              <p class="section-kicker">Sản phẩm tiêu biểu</p>
+              <h2 class="section-heading">Dự Án Của Tôi</h2>
+            </div>
+          </div>
+          <span class="pill-tag">Game RPG • Giải Mê Cung (BFS/DFS) • MV Nhạc</span>
+        </div>
+
+        <div class="light-card content-card">
+          <!-- Featured Project 1: RPG Game -->
+          <div class="project-block">
+            <div class="project-hero">
+              <div class="project-hero__intro">
+                <p class="eyebrow">Dự án 01 • Game RPG Pixel</p>
+                <h3>Biên Niên Sử Ánh Sáng — Quá trình phát triển Game RPG</h3>
+                <p>
+                  Đây là dự án xuất phát từ đam mê cá nhân về phát triển game thể loại <strong>RPG Pixel</strong>. Kịch bản luôn được xây dựng bài bản trước khi bắt tay vào gameplay. Để tạo ra một tựa game chỉn chu, tôi kết hợp cùng những người bạn đảm nhận các vai trò cốt lõi (lên ý tưởng, xây dựng cơ chế, test game, minh họa nhân vật và tài nguyên), đồng thời ứng dụng AI hợp lý trong quá trình phát triển.
+                </p>
+                <p>
+                  Thử thách lớn nhất nằm ở việc hoàn thiện tính logic của mạch truyện, cân bằng hệ thống cơ chế và cạm bẫy phức tạp, cũng như tinh chỉnh âm thanh, hiệu ứng và tự tay vẽ nhân vật để đáp ứng trải nghiệm khó nhằn mà các game thủ mong muốn.
+                </p>
+              </div>
+
+              <div class="project-hero__team">
+                <div class="sub-panel sub-panel--compact">
+                  <div class="sub-panel__head">
+                    <span class="sq-bullet" aria-hidden="true"></span>
+                    <h4>Hạng mục triển khai</h4>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>Viết kịch bản &amp; mạch truyện logic</li>
+                    <li>Thiết kế cơ chế &amp; hệ thống cạm bẫy</li>
+                    <li>Vẽ tay nhân vật pixel &amp; hiệu ứng</li>
+                    <li>Tinh chỉnh âm thanh &amp; kiểm thử gameplay</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Step Pipeline -->
+            <div class="pipeline-wrap">
+              <p class="pipeline-label">Quy trình phát triển 4 giai đoạn</p>
+              <div class="pipeline-grid">
+                <div class="pipeline-step">
+                  <div class="pipeline-step__top">
+                    <span class="step-badge">01</span>
+                    <svg class="step-arrow" viewBox="0 0 36 12" fill="none" aria-hidden="true">
+                      <line x1="0" y1="6" x2="31" y2="6" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M27 2L32 6L27 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h4>Lên Ý tưởng</h4>
+                  <p>Xây dựng kịch bản, thế giới quan, cốt truyện và cơ chế cốt lõi.</p>
+                </div>
+
+                <div class="pipeline-step">
+                  <div class="pipeline-step__top">
+                    <span class="step-badge">02</span>
+                    <svg class="step-arrow" viewBox="0 0 36 12" fill="none" aria-hidden="true">
+                      <line x1="0" y1="6" x2="31" y2="6" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M27 2L32 6L27 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h4>Thiết kế Game</h4>
+                  <p>Minh họa nhân vật, cạm bẫy, hiệu ứng thị giác và tài nguyên pixel.</p>
+                </div>
+
+                <div class="pipeline-step">
+                  <div class="pipeline-step__top">
+                    <span class="step-badge">03</span>
+                    <svg class="step-arrow" viewBox="0 0 36 12" fill="none" aria-hidden="true">
+                      <line x1="0" y1="6" x2="31" y2="6" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M27 2L32 6L27 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h4>Viết Code / Sửa Lỗi</h4>
+                  <p>Lập trình logic gameplay, tối ưu âm thanh và test lỗi cùng đồng đội.</p>
+                </div>
+
+                <div class="pipeline-step">
+                  <div class="pipeline-step__top">
+                    <span class="step-badge">04</span>
+                  </div>
+                  <h4>Xuất bản</h4>
+                  <p>Hoàn thiện bản dựng chỉn chu, sẵn sàng thử thách người chơi RPG.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game Screenshots Gallery -->
+            <div class="media-section">
+              <div class="media-section__head">
+                <span class="media-section__title">Hình ảnh minh họa dự án Game</span>
+                <span class="media-section__hint">Bấm vào ảnh để xem rõ hơn</span>
+              </div>
+              <div class="media-grid media-grid--4">
+                <button
+                  type="button"
+                  class="media-card"
+                  data-lightbox-img="https://phong18112007.github.io/CV/assets/projects/game-title.png"
+                  data-lightbox-caption="Biên Niên Sử Ánh Sáng — Màn hình khởi đầu"
+                >
+                  <div class="media-card__thumb">
+                    <img src="https://phong18112007.github.io/CV/assets/projects/game-title.png" alt="Màn hình khởi đầu Biên Niên Sử Ánh Sáng" loading="lazy" />
+                  </div>
+                  <div class="media-card__cap">
+                    <strong>Màn hình khởi đầu</strong>
+                    <span>Giao diện menu chính tiếng Việt</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="media-card"
+                  data-lightbox-img="https://phong18112007.github.io/CV/assets/projects/game-gameplay.png"
+                  data-lightbox-caption="Gameplay — Bản đồ, HUD nhân vật Kael &amp; bảng nhiệm vụ"
+                >
+                  <div class="media-card__thumb">
+                    <img src="https://phong18112007.github.io/CV/assets/projects/game-gameplay.png" alt="Gameplay bản đồ và hệ thống HUD" loading="lazy" />
+                  </div>
+                  <div class="media-card__cap">
+                    <strong>Gameplay &amp; HUD</strong>
+                    <span>Thanh trạng thái &amp; nhiệm vụ</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="media-card"
+                  data-lightbox-img="https://phong18112007.github.io/CV/assets/projects/game-boss.png"
+                  data-lightbox-caption="Chiến đấu theo lượt — Trận Boss Chúa Tể Malakor"
+                >
+                  <div class="media-card__thumb">
+                    <img src="https://phong18112007.github.io/CV/assets/projects/game-boss.png" alt="Trận chiến Boss Chúa Tể Malakor" loading="lazy" />
+                  </div>
+                  <div class="media-card__cap">
+                    <strong>Hệ thống chiến đấu Boss</strong>
+                    <span>Thanh HP trùm cuối &amp; kỹ năng</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="media-card"
+                  data-lightbox-img="https://phong18112007.github.io/CV/assets/projects/game-code.png"
+                  data-lightbox-caption="Xử lý mã nguồn JavaScript (rpg_managers.js)"
+                >
+                  <div class="media-card__thumb">
+                    <img src="https://phong18112007.github.io/CV/assets/projects/game-code.png" alt="Mã nguồn JavaScript quản lý dữ liệu game" loading="lazy" />
+                  </div>
+                  <div class="media-card__cap">
+                    <strong>Mã nguồn JavaScript</strong>
+                    <span>Quản lý dữ liệu &amp; cơ chế</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="project-divider" />
+
+          <!-- Featured Project 2: Data Structures & Algorithms (Maze Solver) -->
+          <div class="project-block">
+            <div class="project-hero">
+              <div class="project-hero__intro">
+                <p class="eyebrow">Dự án 02 • Cấu trúc dữ liệu &amp; Giải thuật</p>
+                <h3>Hệ thống Tạo &amp; Giải Mê Cung (Maze Solver &amp; Generator)</h3>
+                <p>
+                  Ứng dụng mô phỏng trực quan bài toán tìm đường trong mê cung (Đề tài 15), biểu diễn mê cung dưới dạng <strong>ma trận 2D</strong> (đồ thị vô hướng không trọng số) và đối chiếu trực tiếp hai thuật toán duyệt đồ thị cốt lõi: <strong>BFS</strong> (Hàng đợi Queue FIFO — luôn tìm ra đường đi ngắn nhất) và <strong>DFS</strong> (Ngăn xếp Stack LIFO / đệ quy — đi sâu theo nhánh và quay lui).
+                </p>
+                <p>
+                  Hệ thống hỗ trợ sinh mê cung nhiều dạng (<em>Cổ điển</em>, <em>Có vòng lặp</em>, <em>Sảnh trung tâm</em>) với kích thước linh hoạt từ <code>8×8</code> đến <code>50×50</code>, mô phỏng từng bước theo tốc độ tùy chỉnh, tự chơi bằng phím <code>WASD</code> / mũi tên, nhập xuất file <code>.txt</code> và xuất bảng phân tích so sánh hiệu năng BFS vs DFS.
+                </p>
+              </div>
+
+              <div class="project-hero__team">
+                <div class="sub-panel sub-panel--compact">
+                  <div class="sub-panel__head">
+                    <span class="sq-bullet" aria-hidden="true"></span>
+                    <h4>Công nghệ &amp; Tính năng</h4>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>Python (HTTP Server &amp; giao diện Desktop)</li>
+                    <li>HTML, CSS, JavaScript (Animation trực quan)</li>
+                    <li>Thuật toán BFS (Queue) &amp; DFS (Stack)</li>
+                    <li>Bảng so sánh số bước, số ô duyệt &amp; thời gian</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="media-section">
+              <div class="media-section__head">
+                <span class="media-section__title">Ảnh chụp màn hình hệ thống thực tế</span>
+                <span class="media-section__hint">Bấm vào ảnh để xem rõ hơn</span>
+              </div>
+              <div class="media-grid media-grid--2">
+                <button
+                  type="button"
+                  class="media-card"
+                  data-lightbox-img="https://phong18112007.github.io/CV/assets/projects/maze-solver.png"
+                  data-lightbox-caption="Hệ thống Tạo &amp; Giải Mê Cung — Mô phỏng tìm đường BFS trên lưới 29×29"
+                >
+                  <div class="media-card__thumb media-card__thumb--wide">
+                    <img src="https://phong18112007.github.io/CV/assets/projects/maze-solver.png" alt="Giao diện ứng dụng Tạo và Giải Mê Cung bằng BFS" loading="lazy" />
+                  </div>
+                  <div class="media-card__cap">
+                    <strong>Giao diện giải mê cung trực quan (29×29)</strong>
+                    <span>Hiển thị vùng đã duyệt (xanh) &amp; đường ngắn nhất BFS (vàng)</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="media-card"
+                  data-lightbox-img="https://phong18112007.github.io/CV/assets/projects/maze-compare.png"
+                  data-lightbox-caption="Bảng phân tích so sánh đối đầu chi tiết BFS (Queue FIFO) vs DFS (Stack LIFO)"
+                >
+                  <div class="media-card__thumb media-card__thumb--wide">
+                    <img src="https://phong18112007.github.io/CV/assets/projects/maze-compare.png" alt="Bảng phân tích so sánh đối đầu BFS và DFS" loading="lazy" />
+                  </div>
+                  <div class="media-card__cap">
+                    <strong>So sánh đối đầu BFS vs DFS</strong>
+                    <span>Đối chiếu độ dài đường đi, số ô duyệt và nhận xét học thuật</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Creative Project -->
+          <div class="sub-panel project-secondary">
+            <div class="project-secondary__text">
+              <span class="mono-chip mono-chip--dark">Dự án 03 • Âm nhạc &amp; Hoạt họa</span>
+              <h4>Sáng tác &amp; Dựng MV nhạc thương mại (Krita &amp; Synthesizer V)</h4>
+              <p>
+                Kết hợp khả năng quan sát, vẽ minh họa bằng <strong>Krita</strong> và tổng hợp giọng hát với <strong>Synthesizer V</strong> để sáng tác và sản xuất các MV nhạc mang tính nghệ thuật và thương mại.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. TRIẾT LÝ SỐNG
+         ===================================================== -->
+    <section id="triet-ly-song" class="frame-section">
+      <div class="dark-frame">
+        <div class="section-header-bar">
+          <div class="section-header-bar__left">
+            <span class="section-index">04</span>
+            <div>
+              <p class="section-kicker">Kim chỉ nam</p>
+              <h2 class="section-heading">Triết Lý Sống</h2>
+            </div>
+          </div>
+          <span class="pill-tag">Quan điểm công việc • Quan điểm sống</span>
+        </div>
+
+        <div class="light-card content-card">
+          <div class="philosophy-grid">
+            <!-- Work Philosophy -->
+            <article class="philosophy-card">
+              <div class="sub-panel__head">
+                <span class="sq-bullet" aria-hidden="true"></span>
+                <h3>Quan điểm công việc</h3>
+              </div>
+
+              <blockquote class="editorial-quote">
+                “Nỗi sợ thất bại không đáng sợ bằng việc đánh mất cả đời người vào những cuộc rượt đuổi vô nghĩa, không có điểm dừng.”
+              </blockquote>
+
+              <p class="philosophy-body">
+                Với tôi, việc phải làm điều bản thân không thực sự giỏi thì tốt nhất nên để người phù hợp hơn đảm nhận — bởi nếu cố thử làm, rủi ro thất bại là điều khó tránh khỏi, và điều tồi tệ nhất là khi sự thất bại không nằm trong dự liệu đó lại diễn ra ngay trên chính công việc của mình.
+              </p>
+              <p class="philosophy-body">
+                Một công việc mà bản thân thực sự không muốn làm thì dù có giỏi đến đâu cũng sẽ dần cảm thấy chán ghét nó.
+              </p>
+            </article>
+
+            <!-- Life Philosophy -->
+            <article class="philosophy-card philosophy-card--dark">
+              <div class="sub-panel__head">
+                <span class="sq-bullet sq-bullet--light" aria-hidden="true"></span>
+                <h3>Quan điểm sống</h3>
+              </div>
+
+              <blockquote class="editorial-quote editorial-quote--light">
+                “Thích nghi là cách duy nhất để sinh tồn trong xã hội hiện đại.”
+              </blockquote>
+
+              <p class="philosophy-body philosophy-body--light">
+                Thay vì chỉ thay đổi một cách bị động để tồn tại qua ngày, con người hiện đại cần <strong>thích nghi chủ động để phát triển</strong>:
+              </p>
+
+              <ul class="pillar-list">
+                <li>
+                  <strong>Linh hoạt về phương pháp</strong>
+                  <span>Sẵn sàng cập nhật công cụ, kỹ năng và góc nhìn mới.</span>
+                </li>
+                <li>
+                  <strong>Kiên định về giá trị cốt lõi</strong>
+                  <span>Giữ vững đạo đức, mục tiêu sống và bản sắc riêng làm “mỏ neo” để không bị cuốn trôi giữa dòng xoáy thời đại.</span>
+                </li>
+              </ul>
+
+              <p class="philosophy-footnote">
+                Đó là cách duy nhất giúp giữ được sự bình tĩnh trước những biến động khôn lường của xã hội.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. LIÊN HỆ & FOOTER
+         ===================================================== -->
+    <footer id="lien-he" class="frame-section footer-section">
+      <div class="dark-frame footer-frame">
+        <div class="light-card contact-card">
+          <div class="contact-card__left">
+            <p class="eyebrow">Kết nối &amp; Hợp tác</p>
+            <h2>Liên hệ với tôi khi bạn có nhu cầu</h2>
+            <p class="contact-warning">
+              (Lưu ý: mọi email hay số điện thoại chủ động gọi là lừa đảo, mong mọi người chú ý)
+            </p>
+          </div>
+
+          <div class="contact-card__right">
+            <div class="contact-item">
+              <span class="contact-item__label">Số điện thoại (SĐT)</span>
+              <div class="contact-item__row">
+                <a href="tel:0971004749" class="contact-item__val">0971 004 749</a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="0971004749"
+                  aria-label="Sao chép số điện thoại"
+                >
+                  Sao chép
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label">Email</span>
+              <div class="contact-item__row">
+                <a href="mailto:maihuyphong9@gmail.com" class="contact-item__val">
+                  maihuyphong9@gmail.com
+                </a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="maihuyphong9@gmail.com"
+                  aria-label="Sao chép địa chỉ email"
+                >
+                  Sao chép
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-bottombar footer-bottombar">
+          <div class="frame-bottombar__item">
+            <span class="meta-cap">PORTFOLIO:</span>
+            <span class="meta-val">Mai Huy Phong</span>
+          </div>
+
+          <a href="#trang-chu" class="pill-btn pill-btn--outline-muted">Về đầu trang ↑</a>
+
+          <div class="frame-bottombar__item frame-bottombar__item--right">
+            <span class="meta-cap">ĐẠI HỌC LẠC HỒNG:</span>
+            <span class="meta-val">Biên Hòa • Đồng Nai</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Image Preview Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <figure class="lightbox__panel">
+      <button type="button" class="lightbox__close" data-lightbox-close aria-label="Đóng ảnh">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const floatingNav = document.getElementById('floatingNav');
+  const heroSection = document.getElementById('trang-chu');
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const navLinks = document.querySelectorAll('[data-nav]');
+  const sections = document.querySelectorAll('section[id], footer[id]');
+
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('is-embedded');
+  }
+
+  // Smooth scroll for internal anchor links (safe inside sandboxed iframes like Google Sites)
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href.length < 2) return;
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Toggle mobile navigation drawer
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Show compact floating nav when scrolled past hero (skip if iframe is stretched full-height)
+  if (floatingNav && heroSection) {
+    const toggleFloatingNav = () => {
+      if (window.innerHeight > 1400) {
+        floatingNav.classList.remove('is-visible');
+        return;
+      }
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      if (heroBottom < 180) {
+        floatingNav.classList.add('is-visible');
+      } else {
+        floatingNav.classList.remove('is-visible');
+      }
+    };
+    window.addEventListener('scroll', toggleFloatingNav, { passive: true });
+    toggleFloatingNav();
+  }
+
+  // Highlight active navigation link based on scroll position
+  const setActiveNav = (id) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('data-nav') === id);
+    });
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-30% 0px -55% 0px',
+        threshold: 0.05,
+      }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  // Copy contact details with iframe-safe fallback
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fall through to execCommand fallback inside sandboxed iframes
+      }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  };
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy');
+      if (!text) return;
+
+      const ok = await copyText(text);
+      if (ok) {
+        const original = btn.textContent;
+        btn.textContent = 'Đã chép';
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      } else {
+        const range = document.createRange();
+        const siblingLink = btn.previousElementSibling;
+        if (siblingLink) {
+          range.selectNodeContents(siblingLink);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      }
+    });
+  });
+
+  // Lightbox image preview for project screenshots
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    const closeLightbox = () => {
+      lightbox.classList.remove('is-open', 'is-stretched');
+      lightbox.style.removeProperty('--lightbox-offset');
+      lightbox.setAttribute('aria-hidden', 'true');
+    };
+
+    document.querySelectorAll('[data-lightbox-img]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.getAttribute('data-lightbox-img');
+        const cap = trigger.getAttribute('data-lightbox-caption') || '';
+        if (!src) return;
+
+        // Keep lightbox visible near the clicked card when embedded in a tall stretched iframe
+        if (window.innerHeight > 1400) {
+          const rect = trigger.getBoundingClientRect();
+          const offset = Math.max(24, rect.top - 120);
+          lightbox.style.setProperty('--lightbox-offset', `${offset}px`);
+          lightbox.classList.add('is-stretched');
+        } else {
+          lightbox.classList.remove('is-stretched');
+        }
+
+        lightboxImg.src = src;
+        lightboxImg.alt = cap;
+        lightboxCaption.textContent = cap;
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  }
+});
+
+</script>
+</body>
+</html>

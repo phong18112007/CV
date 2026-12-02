@@ -1256,6 +1256,19 @@ a {
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
 }
 
+.lightbox.is-stretched {
+  align-items: flex-start;
+  padding-top: var(--lightbox-offset, 40px);
+}
+
+.lightbox.is-stretched .lightbox__panel {
+  max-height: 600px;
+}
+
+.lightbox.is-stretched .lightbox__panel img {
+  max-height: 510px;
+}
+
 .lightbox__panel img {
   max-height: calc(90vh - 86px);
   width: auto;
@@ -1476,6 +1489,17 @@ a {
 /* =====================================================
    RESPONSIVE BREAKPOINTS
    ===================================================== */
+@media (max-width: 1120px) {
+  .frame-nav {
+    gap: 16px;
+    font-size: 0.85rem;
+  }
+
+  .hero-card {
+    padding: 36px 32px;
+  }
+}
+
 @media (max-width: 980px) {
   .hero-grid {
     grid-template-columns: 1fr;
