@@ -6,42 +6,44 @@
   <title>Mai Huy Phong — Portfolio &amp; CV Cá Nhân</title>
   <meta
     name="description"
-    content="Portfolio và CV cá nhân của Mai Huy Phong — Sinh viên năm 2 khoa Công Nghệ Thông Tin tại Đại học Lạc Hồng (LHU). Lập trình, Thiết kế Game RPG Pixel, Đồ họa 2D/3D."
+    content="Portfolio và CV cá nhân của Mai Huy Phong — Sinh viên năm 2 khoa Công Nghệ Thông Tin tại Đại học Lạc Hồng (LHU). Lập trình Game RPG, Đồ họa 2D/3D, Krita &amp; Blender."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <style>
 :root {
-  /* Core Template Monochrome Palette — Calm, Cohesive, Zero Clutter */
-  --bg-canvas: #0e0e0e;
-  --frame-dark: #2c2c2c;
-  --frame-dark-elevated: #232323;
-  --frame-border: rgba(255, 255, 255, 0.08);
+  /* Unified 4-Color System from Reference (Black, Violet, Lime, White) */
+  --black: #000000;
+  --surface-dark: #0d0d10;
+  --surface-charcoal: #17171c;
+  --violet: #7d39eb;
+  --violet-soft: #efe8ff;
+  --lime: #c6ff33;
+  --lime-soft: #f4ffd6;
+  --white: #ffffff;
+  --studio-gray: #ebebee;
+  --studio-card: #f7f7f9;
 
-  --card-light: #ececec;
-  --card-light-soft: #f5f5f5;
-  --card-light-border: rgba(18, 18, 18, 0.09);
+  --ink-dark: #0d0d10;
+  --ink-dark-muted: #52525c;
+  --ink-light: #ffffff;
+  --ink-light-muted: #b3b3be;
 
-  --ink-dark: #141414;
-  --ink-dark-muted: #575757;
-  --ink-light: #f2f2f2;
-  --ink-light-muted: #a8a8a8;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(13, 13, 16, 0.14);
 
-  --ring-light: #c8c8c8;
-  --pill-dark: #141414;
-
-  --radius-frame: 28px;
-  --radius-card: 22px;
-  --radius-sub: 16px;
+  --radius-frame: 26px;
+  --radius-card: 20px;
+  --radius-sub: 14px;
   --radius-pill: 999px;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --shadow-frame: 0 28px 60px rgba(0, 0, 0, 0.45);
-  --shadow-badge: 0 14px 32px rgba(0, 0, 0, 0.28);
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --shadow-frame: 0 24px 60px rgba(0, 0, 0, 0.5);
   --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -59,7 +61,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background-color: var(--bg-canvas);
+  background-color: #09090b;
   color: var(--ink-light);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -77,36 +79,43 @@ a {
   text-decoration: none;
 }
 
-/* Subtle decorative rings on outer dark canvas like the template */
-.bg-rings {
+/* Subtle architectural grid background */
+.bg-grid {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
   z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.bg-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 24px solid rgba(255, 255, 255, 0.045);
+/* Monogram Square Badge (from GridsterGP K mark) */
+.monogram-sq {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.bg-ring--tr {
-  width: 340px;
-  height: 340px;
-  top: -120px;
-  right: -110px;
+.monogram-sq--sm {
+  width: 28px;
+  height: 28px;
+  font-size: 0.74rem;
+  border-radius: 6px;
 }
 
-.bg-ring--bl {
-  width: 300px;
-  height: 300px;
-  bottom: -110px;
-  left: -100px;
-}
-
-/* Floating sticky nav (appears smoothly after scrolling past hero topbar) */
+/* Floating Sticky Nav */
 .floating-nav {
   position: fixed;
   top: 14px;
@@ -130,30 +139,22 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(34, 34, 34, 0.88);
+  background: rgba(13, 13, 16, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
 
 .floating-nav__brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ink-light);
-}
-
-.floating-nav__brand img {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--white);
 }
 
 .floating-nav__links {
@@ -170,38 +171,38 @@ a {
 
 .floating-nav__links a:hover,
 .floating-nav__links a.is-active {
-  color: var(--ink-light);
+  color: var(--lime);
   font-weight: 600;
 }
 
-/* Main Shell */
+/* Page Shell */
 .page-shell {
   position: relative;
   z-index: 1;
   width: min(1160px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 28px 0 44px;
+  padding: 26px 0 44px;
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
 
-/* Dark Frame Container (Template Core Shell) */
-.dark-frame {
-  background: var(--frame-dark);
-  border: 1px solid var(--frame-border);
+/* Outer Editorial Frame */
+.editorial-frame {
+  background: var(--surface-dark);
+  border: 1.5px solid var(--border-dark);
   border-radius: var(--radius-frame);
-  padding: 22px 26px;
+  padding: 22px 24px;
   box-shadow: var(--shadow-frame);
 }
 
-/* Top Bar inside Hero Frame */
+/* Top Bar */
 .frame-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 4px 4px 20px;
+  gap: 18px;
+  padding: 2px 4px 18px;
 }
 
 .profile-chip {
@@ -211,16 +212,6 @@ a {
   min-width: 0;
 }
 
-.profile-chip__avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
-  flex-shrink: 0;
-}
-
 .profile-chip__meta {
   display: flex;
   flex-direction: column;
@@ -228,9 +219,9 @@ a {
 }
 
 .profile-chip__handle {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-light);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
 }
 
 .profile-chip__sub {
@@ -241,8 +232,8 @@ a {
 .frame-nav {
   display: flex;
   align-items: center;
-  gap: 26px;
-  font-size: 0.9rem;
+  gap: 24px;
+  font-size: 0.89rem;
   color: var(--ink-light-muted);
 }
 
@@ -254,7 +245,7 @@ a {
 
 .frame-nav a:hover,
 .frame-nav a.is-active {
-  color: var(--ink-light);
+  color: var(--white);
   font-weight: 600;
 }
 
@@ -264,8 +255,8 @@ a {
   left: 0;
   right: 0;
   bottom: -2px;
-  height: 1.5px;
-  background: var(--ink-light);
+  height: 2px;
+  background: var(--lime);
   border-radius: 2px;
 }
 
@@ -282,10 +273,10 @@ a {
   justify-content: center;
   gap: 8px;
   border-radius: var(--radius-pill);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+  transition: transform var(--transition), background-color var(--transition), color var(--transition), box-shadow var(--transition);
   white-space: nowrap;
 }
 
@@ -293,57 +284,62 @@ a {
   transform: translateY(-1px);
 }
 
-.pill-btn--outline {
-  padding: 9px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  color: var(--ink-light);
-  background: transparent;
+.pill-btn--lime {
+  padding: 9px 20px;
+  background: var(--lime);
+  color: var(--black);
+  border: 1.5px solid var(--lime);
 }
 
-.pill-btn--outline:hover {
-  background: var(--ink-light);
-  color: var(--ink-dark);
-  border-color: var(--ink-light);
+.pill-btn--lime:hover {
+  background: #d8ff66;
 }
 
-.pill-btn--outline-sm {
-  padding: 7px 16px;
+.pill-btn--lime-sm {
+  padding: 7px 15px;
   font-size: 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: var(--ink-light);
+  background: var(--lime);
+  color: var(--black);
 }
 
-.pill-btn--outline-sm:hover {
-  background: var(--ink-light);
-  color: var(--ink-dark);
+.pill-btn--violet {
+  padding: 12px 26px;
+  background: var(--violet);
+  color: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.pill-btn--violet:hover {
+  background: #6c28db;
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.pill-btn--swipe {
+  padding: 11px 22px;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+}
+
+.pill-btn--swipe:hover {
+  background: var(--lime);
 }
 
 .pill-btn--outline-muted {
   padding: 7px 20px;
   font-size: 0.82rem;
-  font-weight: 500;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: var(--ink-light);
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--white);
 }
 
 .pill-btn--outline-muted:hover {
-  border-color: rgba(255, 255, 255, 0.65);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--lime);
+  color: var(--lime);
 }
 
-.pill-btn--dark {
-  padding: 12px 28px;
-  background: var(--pill-dark);
-  color: var(--ink-light);
-  border: 1px solid var(--pill-dark);
-}
-
-.pill-btn--dark:hover {
-  background: #2b2b2b;
-  border-color: #2b2b2b;
-}
-
-/* Mobile Menu Button & Drawer */
+/* Mobile Menu */
 .menu-toggle {
   display: none;
   width: 38px;
@@ -361,16 +357,15 @@ a {
 .menu-toggle span {
   width: 16px;
   height: 1.5px;
-  background: var(--ink-light);
-  transition: transform 0.2s ease;
+  background: var(--white);
 }
 
 .mobile-drawer {
   display: none;
   flex-direction: column;
   gap: 6px;
-  padding: 8px 4px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 4px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .mobile-drawer.is-open {
@@ -382,319 +377,449 @@ a {
   border-radius: 12px;
   color: var(--ink-light-muted);
   font-size: 0.92rem;
-  transition: background-color var(--transition), color var(--transition);
 }
 
 .mobile-drawer a:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink-light);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--lime);
 }
 
-/* Inner Light Card */
-.light-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: linear-gradient(135deg, #f3f3f3 0%, #ebebeb 55%, #e4e4e4 100%);
-  color: var(--ink-dark);
-}
-
-/* Hero Card Layout */
-.hero-card {
-  padding: 46px 46px 42px;
-}
-
-.hero-card__sheen {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 75% 22%, rgba(255, 255, 255, 0.65), transparent 55%);
-  pointer-events: none;
-}
-
-.hero-grid {
-  position: relative;
-  z-index: 1;
+/* =====================================================
+   SPLIT HERO POSTER (4 STYLES MERGED)
+   ===================================================== */
+.hero-poster {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) auto minmax(260px, 0.95fr);
-  align-items: center;
-  gap: 34px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.95fr);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.14);
 }
 
-.eyebrow {
-  margin: 0 0 14px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--ink-dark-muted);
-  letter-spacing: 0.01em;
+/* Left Studio Light Block */
+.hero-left {
+  position: relative;
+  background: var(--studio-gray);
+  color: var(--ink-dark);
+  padding: 40px 38px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.crosshair {
+  position: absolute;
+  font-family: ui-monospace, monospace;
+  font-size: 1rem;
+  color: rgba(13, 13, 16, 0.42);
+  user-select: none;
+  line-height: 1;
+}
+
+.crosshair--tl {
+  top: 14px;
+  left: 16px;
+}
+
+.crosshair--br {
+  bottom: 14px;
+  right: 16px;
+}
+
+/* Stacked Pop Sticker Pills (from Image 2) */
+.sticker-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sticker-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.sticker-pill--dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+.sticker-pill--violet {
+  background: var(--violet);
+  color: var(--white);
+}
+
+.sticker-pill--lime {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.sticker-pill--violet-outline {
+  background: var(--white);
+  color: var(--violet);
+  border: 1.5px solid var(--violet);
 }
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--ink-dark);
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
-.hero-title__row {
+.hero-title__kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--violet);
+}
+
+.hero-title__name {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--black);
   display: inline-flex;
   align-items: center;
-  gap: 14px;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
 .title-arrow {
-  width: clamp(64px, 7vw, 108px);
+  width: clamp(54px, 6vw, 88px);
   height: auto;
-  color: var(--ink-dark);
-  flex-shrink: 0;
+  color: var(--black);
+}
+
+/* Search-bar style Lime Strip (from Image 4) */
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+  color: var(--black);
+  border: 2px solid var(--black);
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.search-pill__icon {
+  font-size: 1.05rem;
+  line-height: 1;
 }
 
 .hero-quote {
-  margin: 0 0 28px;
-  max-width: 470px;
-  font-size: 0.94rem;
-  line-height: 1.65;
+  margin: 0 0 26px;
+  font-size: 0.93rem;
   color: var(--ink-dark-muted);
+  line-height: 1.65;
+  max-width: 500px;
 }
 
 .hero-cta {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
-.text-link {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ink-dark);
-  border-bottom: 1.5px solid transparent;
-  transition: border-color var(--transition);
-}
-
-.text-link:hover {
-  border-bottom-color: var(--ink-dark);
-}
-
-/* Middle Square-Bullet Column (Matches template date/time/zoom column) */
-.hero-specs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.hero-specs li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.sq-bullet {
-  width: 9px;
-  height: 9px;
-  margin-top: 6px;
-  border-radius: 2px;
-  background: var(--ink-dark);
-  flex-shrink: 0;
-}
-
-.sq-bullet--light {
-  background: var(--ink-light);
-}
-
-.hero-specs strong {
-  display: block;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--ink-dark);
-  line-height: 1.3;
-}
-
-.hero-specs span {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--ink-dark-muted);
-}
-
-/* Right Portrait Column with Concentric Ring & Floating Dark Pill */
-.hero-visual {
+/* Right Pure-Black Studio Banner Stage */
+.hero-right {
   position: relative;
+  background: var(--black);
+  min-height: 410px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-left: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-right__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 55% 45%, transparent 32%, black 85%);
+  -webkit-mask-image: radial-gradient(circle at 55% 45%, transparent 32%, black 85%);
+  pointer-events: none;
+}
+
+.hero-right__violet-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: 22px;
+  right: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 57, 235, 0.34), transparent 70%);
+  pointer-events: none;
+}
+
+.starburst-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 3;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  box-shadow: 0 0 0 3px var(--lime);
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 330px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  transform: rotate(-8deg);
 }
 
-.ring-backdrop {
+.circle-arrow-btn {
   position: absolute;
-  width: 300px;
-  height: 300px;
+  top: 22px;
+  right: 22px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 18px solid #cfcfcf;
-  z-index: 0;
+  background: var(--lime);
+  color: var(--black);
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), background-color var(--transition);
 }
 
-.portrait-frame {
+.circle-arrow-btn:hover {
+  transform: scale(1.08);
+  background: var(--white);
+}
+
+.banner-portrait {
   position: relative;
   z-index: 1;
-  width: 248px;
-  height: 312px;
-  border-radius: 130px 130px 24px 24px;
-  overflow: hidden;
-  background: #1a1a1a;
-  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.22);
-  border: 4px solid #ffffff;
-}
-
-.portrait-frame__img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 14%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 20px;
 }
 
-.speaker-pill {
+.banner-portrait__img {
+  width: min(360px, 92%);
+  max-height: 410px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.banner-caption {
   position: absolute;
-  left: -18px;
-  bottom: 24px;
-  z-index: 2;
+  left: 18px;
+  bottom: 18px;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 16px 9px 10px;
-  border-radius: 16px;
-  background: rgba(18, 18, 18, 0.92);
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(13, 13, 16, 0.88);
   backdrop-filter: blur(10px);
-  color: var(--ink-light);
-  box-shadow: var(--shadow-badge);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.speaker-pill__thumb {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  object-fit: cover;
-  object-position: center top;
+.banner-caption__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px rgba(198, 255, 51, 0.25);
 }
 
-.speaker-pill__text {
-  display: flex;
-  flex-direction: column;
+.banner-caption strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--white);
   line-height: 1.25;
 }
 
-.speaker-pill__text strong {
-  font-size: 0.84rem;
+.banner-caption span {
+  display: block;
+  font-size: 0.73rem;
+  color: var(--ink-light-muted);
+}
+
+/* 4-Column Palette Strip (Black / Violet / Lime / White) */
+.palette-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+}
+
+.palette-col {
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.palette-col__code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.78;
 }
 
-.speaker-pill__text span {
-  font-size: 0.72rem;
-  color: var(--ink-light-muted);
+.palette-col strong {
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
-/* Bottom Strip inside Dark Frame */
-.frame-bottombar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 6px 4px;
-  flex-wrap: wrap;
+.palette-col span:last-child {
+  font-size: 0.76rem;
+  opacity: 0.86;
 }
 
-.frame-bottombar__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
+.palette-col--black {
+  background: var(--black);
+  color: var(--white);
 }
 
-.meta-cap {
-  color: var(--ink-light-muted);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  font-size: 0.75rem;
+.palette-col--violet {
+  background: var(--violet);
+  color: var(--white);
 }
 
-.meta-val {
-  color: var(--ink-light);
-  font-weight: 600;
+.palette-col--lime {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.palette-col--white {
+  background: var(--white);
+  color: var(--black);
+  transition: background-color var(--transition);
+}
+
+.palette-col--white:hover {
+  background: var(--studio-gray);
 }
 
 /* =====================================================
-   SECTION HEADERS & SHARED CONTENT CARDS
+   SECTION HEADERS & STUDIO CARDS
    ===================================================== */
 .section-header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 4px 6px 18px;
+  padding: 2px 4px 18px;
   flex-wrap: wrap;
 }
 
 .section-header-bar__left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .section-index {
   width: 42px;
   height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: var(--lime);
+  color: var(--black);
+  font-family: var(--font-display);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  color: var(--ink-light);
   flex-shrink: 0;
 }
 
 .section-kicker {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--ink-light-muted);
 }
 
 .section-heading {
   margin: 2px 0 0;
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.2vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink-light);
+  color: var(--white);
 }
 
 .pill-tag {
-  padding: 7px 16px;
+  padding: 7px 15px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 0.78rem;
-  color: var(--ink-light-muted);
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.pill-tag--violet {
+  background: rgba(125, 57, 235, 0.18);
+  color: #dfd0ff;
+  border: 1px solid rgba(125, 57, 235, 0.55);
+}
+
+.pill-tag--lime {
+  background: rgba(198, 255, 51, 0.14);
+  color: var(--lime);
+  border: 1px solid rgba(198, 255, 51, 0.45);
+}
+
+.studio-card {
+  border-radius: var(--radius-card);
+  background: var(--studio-gray);
+  color: var(--ink-dark);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
 }
 
 .content-card {
-  padding: 32px;
+  padding: 28px;
 }
 
 .sub-panel {
-  background: var(--card-light-soft);
-  border: 1px solid var(--card-light-border);
+  background: var(--white);
+  border: 1.5px solid var(--border-light);
   border-radius: var(--radius-sub);
   padding: 22px 24px;
+}
+
+.sub-panel--lime-tint {
+  background: var(--lime-soft);
+  border-color: rgba(13, 13, 16, 0.22);
 }
 
 .sub-panel--tall {
@@ -714,8 +839,23 @@ a {
   margin-bottom: 16px;
 }
 
-.sub-panel__head .sq-bullet {
-  margin-top: 0;
+.sq-arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--black);
+  color: var(--lime);
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sq-arrow--lime {
+  background: var(--lime);
+  color: var(--black);
 }
 
 .sub-panel__head h3,
@@ -732,13 +872,13 @@ a {
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1.18fr;
-  gap: 22px;
+  gap: 20px;
 }
 
 .about-col {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .info-list {
@@ -754,7 +894,7 @@ a {
   align-items: baseline;
   gap: 16px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(20, 20, 20, 0.08);
+  border-bottom: 1px solid rgba(13, 13, 16, 0.08);
 }
 
 .info-list__row:last-child {
@@ -770,8 +910,8 @@ a {
 .info-list dd {
   margin: 0;
   font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink-dark);
+  font-weight: 700;
+  color: var(--black);
   text-align: right;
 }
 
@@ -791,10 +931,10 @@ a {
 }
 
 .clean-timeline__dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--ink-dark);
+  background: var(--violet);
   margin-top: 7px;
   flex-shrink: 0;
 }
@@ -822,16 +962,23 @@ a {
   align-items: center;
   padding: 7px 14px;
   border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  font-weight: 600;
-  background: #e3e3e3;
-  color: var(--ink-dark);
+  font-size: 0.81rem;
+  font-weight: 700;
+  background: var(--white);
+  color: var(--black);
+  border: 1.5px solid var(--black);
 }
 
-.mono-chip--dark {
-  background: var(--ink-dark);
-  color: var(--ink-light);
-  font-size: 0.76rem;
+.mono-chip--lime {
+  background: var(--lime);
+  color: var(--black);
+  border-color: var(--black);
+}
+
+.mono-chip--violet {
+  background: var(--violet);
+  color: var(--white);
+  border-color: var(--black);
 }
 
 .lead-copy {
@@ -853,8 +1000,8 @@ a {
   gap: 14px;
   padding: 13px 16px;
   border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid rgba(20, 20, 20, 0.07);
+  background: var(--studio-card);
+  border: 1px solid rgba(13, 13, 16, 0.1);
 }
 
 .skill-row__label strong {
@@ -872,36 +1019,47 @@ a {
 .skill-badge {
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: #ebebeb;
-  color: var(--ink-dark);
-  font-size: 0.75rem;
-  font-weight: 600;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.74rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
+.skill-badge--violet {
+  background: var(--violet);
+  color: var(--white);
+}
+
+.skill-badge--lime {
+  background: var(--lime);
+  color: var(--black);
+  border: 1px solid var(--black);
+}
+
 .direction-box {
-  margin-top: auto;
+  margin-top: 18px;
   padding: 18px 20px;
   border-radius: 14px;
-  background: #1b1b1b;
-  color: var(--ink-light);
-  margin-top: 18px;
+  background: var(--black);
+  color: var(--white);
+  border-left: 4px solid var(--lime);
 }
 
 .direction-box__title {
   margin: 0 0 6px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-light-muted);
-  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+  font-weight: 700;
 }
 
 .direction-box p:last-child {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.65;
-  color: #e6e6e6;
+  color: #e4e4ea;
 }
 
 /* =====================================================
@@ -910,22 +1068,29 @@ a {
 .exp-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 20px;
 }
 
 .exp-card {
   display: flex;
   flex-direction: column;
-  background: var(--card-light-soft);
-  border: 1px solid var(--card-light-border);
+  background: var(--white);
+  border: 1.5px solid var(--black);
   border-radius: var(--radius-sub);
   padding: 26px;
-  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 4px 4px 0 var(--black);
+  transition: transform var(--transition);
 }
 
 .exp-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+}
+
+.exp-card--dark {
+  background: var(--surface-dark);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 4px 4px 0 var(--violet);
 }
 
 .exp-card__top {
@@ -936,17 +1101,20 @@ a {
 }
 
 .exp-num {
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #8a8a8a;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--violet);
+}
+
+.exp-num--lime {
+  color: var(--lime);
 }
 
 .exp-card h3 {
   margin: 0 0 10px;
   font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
 }
 
 .exp-card p {
@@ -956,36 +1124,73 @@ a {
   line-height: 1.68;
 }
 
+.exp-card--dark p {
+  color: var(--ink-light-muted);
+}
+
 .exp-card__foot {
   margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid rgba(20, 20, 20, 0.08);
+  border-top: 1px solid rgba(13, 13, 16, 0.1);
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink-dark);
+  font-weight: 700;
+  color: var(--black);
 }
 
-.exp-card__foot .sq-bullet {
-  margin-top: 0;
+.exp-card__foot--light {
+  border-top-color: rgba(255, 255, 255, 0.14);
+  color: var(--lime);
+}
+
+.sq-bullet {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--violet);
+  flex-shrink: 0;
+}
+
+.sq-bullet--lime {
+  background: var(--lime);
 }
 
 /* =====================================================
    PROJECTS SECTION
    ===================================================== */
+.project-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-block code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(125, 57, 235, 0.12);
+  color: #4f1ca8;
+  font-weight: 600;
+}
+
 .project-hero {
   display: grid;
   grid-template-columns: 1.45fr 0.9fr;
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.project-hero__intro .sticker-pill {
+  margin-bottom: 12px;
 }
 
 .project-hero__intro h3 {
   margin: 0 0 12px;
+  font-family: var(--font-display);
   font-size: clamp(1.3rem, 2vw, 1.65rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -1007,16 +1212,16 @@ a {
   flex-direction: column;
   gap: 10px;
   font-size: 0.89rem;
-  color: var(--ink-dark);
-  font-weight: 500;
+  color: var(--black);
+  font-weight: 600;
 }
 
 .pipeline-wrap {
   padding: 22px 24px;
   border-radius: var(--radius-sub);
-  background: #1b1b1b;
-  color: var(--ink-light);
-  margin-bottom: 20px;
+  background: var(--black);
+  color: var(--white);
+  margin-bottom: 22px;
 }
 
 .pipeline-label {
@@ -1024,21 +1229,21 @@ a {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-light-muted);
-  font-weight: 600;
+  color: var(--lime);
+  font-weight: 700;
 }
 
 .pipeline-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .pipeline-step {
   padding: 16px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.11);
 }
 
 .pipeline-step__top {
@@ -1055,23 +1260,33 @@ a {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: var(--ink-light);
-  color: var(--ink-dark);
+  background: var(--white);
+  color: var(--black);
   font-size: 0.8rem;
   font-weight: 800;
 }
 
+.step-badge--lime {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.step-badge--violet {
+  background: var(--violet);
+  color: var(--white);
+}
+
 .step-arrow {
-  width: 36px;
+  width: 34px;
   height: 12px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .pipeline-step h4 {
   margin: 0 0 6px;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  color: var(--ink-light);
+  color: var(--white);
 }
 
 .pipeline-step p {
@@ -1081,52 +1296,15 @@ a {
   line-height: 1.55;
 }
 
-.project-secondary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.project-secondary__text h4 {
-  margin: 10px 0 6px;
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.project-secondary__text p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-dark-muted);
-}
-
-.project-block {
-  display: flex;
-  flex-direction: column;
-}
-
-.project-block code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.85em;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(20, 20, 20, 0.08);
-  color: var(--ink-dark);
-}
-
 .project-divider {
   border: none;
-  border-top: 1px solid rgba(20, 20, 20, 0.12);
-  margin: 30px 0;
+  border-top: 2px dashed rgba(13, 13, 16, 0.16);
+  margin: 28px 0;
 }
 
 .media-section {
-  margin-top: 6px;
-  margin-bottom: 22px;
-}
-
-.project-block:last-of-type .media-section {
-  margin-bottom: 24px;
+  margin-top: 4px;
+  margin-bottom: 20px;
 }
 
 .media-section__head {
@@ -1139,16 +1317,17 @@ a {
 }
 
 .media-section__title {
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.83rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-dark);
+  color: var(--black);
 }
 
 .media-section__hint {
   font-size: 0.78rem;
-  color: var(--ink-dark-muted);
+  font-weight: 600;
+  color: var(--violet);
 }
 
 .media-grid {
@@ -1172,27 +1351,26 @@ a {
   padding: 0;
   margin: 0;
   border-radius: 14px;
-  background: var(--card-light-soft);
-  border: 1px solid var(--card-light-border);
+  background: var(--white);
+  border: 1.5px solid var(--black);
   overflow: hidden;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .media-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(20, 20, 20, 0.28);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  box-shadow: 4px 4px 0 var(--violet);
 }
 
 .media-card__thumb {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #181818;
+  background: #121216;
   overflow: hidden;
-  border-bottom: 1px solid var(--card-light-border);
+  border-bottom: 1.5px solid var(--black);
 }
 
 .media-card__thumb--wide {
@@ -1219,9 +1397,9 @@ a {
 }
 
 .media-card__cap strong {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  color: var(--ink-dark);
+  color: var(--black);
   line-height: 1.3;
 }
 
@@ -1231,7 +1409,242 @@ a {
   line-height: 1.4;
 }
 
-/* Lightbox Modal */
+.project-secondary {
+  margin-top: 6px;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+}
+
+.project-secondary__text h4 {
+  margin: 10px 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.project-secondary__text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-dark-muted);
+}
+
+/* =====================================================
+   PHILOSOPHY SECTION
+   ===================================================== */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.philosophy-card {
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  border-radius: var(--radius-sub);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.philosophy-card--dark {
+  background: var(--black);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+.editorial-quote {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--violet);
+  background: var(--violet-soft);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.97rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--black);
+}
+
+.editorial-quote--lime {
+  border-left-color: var(--lime);
+  background: rgba(198, 255, 51, 0.12);
+  color: var(--lime);
+}
+
+.philosophy-body {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--ink-dark-muted);
+  line-height: 1.68;
+}
+
+.philosophy-body:last-child {
+  margin-bottom: 0;
+}
+
+.philosophy-body--light {
+  color: #d6d6e0;
+}
+
+.pillar-list {
+  list-style: none;
+  margin: 4px 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pillar-list li {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pillar-list strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--lime);
+  margin-bottom: 3px;
+}
+
+.pillar-list span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink-light-muted);
+}
+
+.philosophy-footnote {
+  margin: auto 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-light-muted);
+  font-style: italic;
+}
+
+/* =====================================================
+   CONTACT BANNER & FOOTER
+   ===================================================== */
+.contact-banner {
+  border-radius: var(--radius-card);
+  background: var(--violet);
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  padding: 34px 36px;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.contact-banner__left .sticker-pill {
+  margin-bottom: 14px;
+}
+
+.contact-banner__left h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.contact-warning {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-style: italic;
+}
+
+.contact-banner__right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-item {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+}
+
+.contact-item__label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark-muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.contact-item__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.contact-item__val {
+  font-size: clamp(0.88rem, 3.6vw, 1rem);
+  font-weight: 800;
+  color: var(--black);
+  overflow-wrap: anywhere;
+}
+
+.copy-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--black);
+  background: var(--lime);
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+  flex-shrink: 0;
+}
+
+.copy-btn:hover,
+.copy-btn.is-copied {
+  background: var(--black);
+  color: var(--lime);
+}
+
+.frame-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 6px 2px;
+  flex-wrap: wrap;
+}
+
+.frame-bottombar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.meta-cap {
+  color: var(--ink-light-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: 0.74rem;
+}
+
+.meta-val {
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* =====================================================
+   LIGHTBOX MODAL
+   ===================================================== */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1250,10 +1663,15 @@ a {
   pointer-events: auto;
 }
 
+.lightbox.is-stretched {
+  align-items: flex-start;
+  padding-top: var(--lightbox-offset, 40px);
+}
+
 .lightbox__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.84);
+  background: rgba(5, 5, 8, 0.86);
   backdrop-filter: blur(8px);
 }
 
@@ -1263,27 +1681,18 @@ a {
   margin: 0;
   max-width: min(960px, 100%);
   max-height: 90vh;
-  background: #1b1b1b;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface-dark);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
   border-radius: 18px;
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
-}
-
-.lightbox.is-stretched {
-  align-items: flex-start;
-  padding-top: var(--lightbox-offset, 40px);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
 }
 
 .lightbox.is-stretched .lightbox__panel {
   max-height: 600px;
-}
-
-.lightbox.is-stretched .lightbox__panel img {
-  max-height: 510px;
 }
 
 .lightbox__panel img {
@@ -1295,9 +1704,13 @@ a {
   margin: 0 auto;
 }
 
+.lightbox.is-stretched .lightbox__panel img {
+  max-height: 510px;
+}
+
 .lightbox__panel figcaption {
   font-size: 0.88rem;
-  color: var(--ink-light);
+  color: var(--white);
   text-align: center;
   padding: 2px 10px 4px;
 }
@@ -1309,198 +1722,22 @@ a {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(18, 18, 18, 0.85);
-  color: var(--ink-light);
+  border: 1.5px solid var(--black);
+  background: var(--lime);
+  color: var(--black);
   font-size: 1.25rem;
+  font-weight: 800;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--transition), color var(--transition);
+  transition: transform var(--transition), background-color var(--transition);
 }
 
 .lightbox__close:hover {
-  background: var(--ink-light);
-  color: var(--ink-dark);
-}
-
-/* =====================================================
-   PHILOSOPHY SECTION
-   ===================================================== */
-.philosophy-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.philosophy-card {
-  background: var(--card-light-soft);
-  border: 1px solid var(--card-light-border);
-  border-radius: var(--radius-sub);
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-}
-
-.philosophy-card--dark {
-  background: #1b1b1b;
-  border-color: rgba(255, 255, 255, 0.08);
-  color: var(--ink-light);
-}
-
-.editorial-quote {
-  margin: 0 0 18px;
-  padding: 16px 18px;
-  border-left: 3px solid var(--ink-dark);
-  background: rgba(20, 20, 20, 0.04);
-  border-radius: 0 12px 12px 0;
-  font-size: 0.98rem;
-  font-weight: 600;
-  font-style: italic;
-  line-height: 1.6;
-  color: var(--ink-dark);
-}
-
-.editorial-quote--light {
-  border-left-color: var(--ink-light);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink-light);
-}
-
-.philosophy-body {
-  margin: 0 0 12px;
-  font-size: 0.9rem;
-  color: var(--ink-dark-muted);
-  line-height: 1.68;
-}
-
-.philosophy-body:last-child {
-  margin-bottom: 0;
-}
-
-.philosophy-body--light {
-  color: #d4d4d4;
-}
-
-.pillar-list {
-  list-style: none;
-  margin: 4px 0 16px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pillar-list li {
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.pillar-list strong {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--ink-light);
-  margin-bottom: 3px;
-}
-
-.pillar-list span {
-  display: block;
-  font-size: 0.84rem;
-  color: var(--ink-light-muted);
-}
-
-.philosophy-footnote {
-  margin: auto 0 0;
-  font-size: 0.85rem;
-  color: var(--ink-light-muted);
-  font-style: italic;
-}
-
-/* =====================================================
-   CONTACT & FOOTER SECTION
-   ===================================================== */
-.contact-card {
-  padding: 34px 36px;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
-  gap: 28px;
-}
-
-.contact-card__left h2 {
-  margin: 0 0 10px;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.contact-warning {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--ink-dark-muted);
-  font-style: italic;
-}
-
-.contact-card__right {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.contact-item {
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: var(--card-light-soft);
-  border: 1px solid var(--card-light-border);
-}
-
-.contact-item__label {
-  display: block;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-dark-muted);
-  margin-bottom: 4px;
-}
-
-.contact-item__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 12px;
-}
-
-.contact-item__val {
-  font-size: clamp(0.88rem, 3.6vw, 1rem);
-  font-weight: 700;
-  color: var(--ink-dark);
-  overflow-wrap: anywhere;
-}
-
-.copy-btn {
-  padding: 6px 13px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(20, 20, 20, 0.16);
-  background: #ffffff;
-  color: var(--ink-dark);
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition);
-  flex-shrink: 0;
-}
-
-.copy-btn:hover,
-.copy-btn.is-copied {
-  background: var(--ink-dark);
-  color: var(--ink-light);
-  border-color: var(--ink-dark);
+  transform: scale(1.06);
+  background: var(--white);
 }
 
 /* =====================================================
@@ -1509,41 +1746,34 @@ a {
 @media (max-width: 1120px) {
   .frame-nav {
     gap: 16px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
   }
 
-  .hero-card {
-    padding: 36px 32px;
+  .hero-left {
+    padding: 32px 28px;
   }
 }
 
 @media (max-width: 980px) {
-  .hero-grid {
+  .hero-poster {
     grid-template-columns: 1fr;
-    gap: 30px;
   }
 
-  .hero-specs {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 18px 28px;
+  .hero-right {
+    border-left: none;
+    border-top: 2px solid rgba(255, 255, 255, 0.14);
+    min-height: 350px;
   }
 
-  .hero-visual {
-    min-height: 290px;
-  }
-
-  .speaker-pill {
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 10px;
+  .palette-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about-grid,
   .exp-grid,
   .project-hero,
   .philosophy-grid,
-  .contact-card {
+  .contact-banner {
     grid-template-columns: 1fr;
   }
 
@@ -1560,7 +1790,7 @@ a {
     gap: 20px;
   }
 
-  .dark-frame {
+  .editorial-frame {
     padding: 16px;
     border-radius: 22px;
   }
@@ -1574,24 +1804,17 @@ a {
     display: inline-flex;
   }
 
-  .hero-card,
+  .hero-left,
   .content-card,
-  .contact-card {
+  .contact-banner {
     padding: 24px 20px;
-    border-radius: 18px;
   }
 
-  .ring-backdrop {
-    width: 248px;
-    height: 248px;
-    border-width: 14px;
+  .banner-portrait__img {
+    max-height: 340px;
   }
 
-  .portrait-frame {
-    width: 210px;
-    height: 266px;
-  }
-
+  .palette-strip,
   .pipeline-grid,
   .media-grid--4,
   .media-grid--2 {
@@ -1611,17 +1834,14 @@ a {
 </style>
 </head>
 <body>
-  <!-- Subtle outer canvas decorative rings matching template -->
-  <div class="bg-rings" aria-hidden="true">
-    <span class="bg-ring bg-ring--tr"></span>
-    <span class="bg-ring bg-ring--bl"></span>
-  </div>
+  <!-- Subtle technical grid backdrop -->
+  <div class="bg-grid" aria-hidden="true"></div>
 
   <!-- Sticky compact navigation when scrolling past hero -->
   <header class="floating-nav" id="floatingNav" aria-label="Điều hướng nhanh">
     <div class="floating-nav__inner">
       <a href="#trang-chu" class="floating-nav__brand">
-        <img src="https://phong18112007.github.io/CV/assets/portrait.jpg" alt="Mai Huy Phong" />
+        <span class="monogram-sq monogram-sq--sm">MP</span>
         <span>@maihuyphong</span>
       </a>
       <nav class="floating-nav__links">
@@ -1631,27 +1851,23 @@ a {
         <a href="#du-an" data-nav="du-an">Dự án</a>
         <a href="#triet-ly-song" data-nav="triet-ly-song">Triết lý sống</a>
       </nav>
-      <a href="#lien-he" class="pill-btn pill-btn--outline-sm">Liên hệ</a>
+      <a href="#lien-he" class="pill-btn pill-btn--lime-sm">Liên hệ ↗</a>
     </div>
   </header>
 
   <main class="page-shell">
     <!-- =====================================================
-         1. TRANG CHỦ (HERO FRAME - TEMPLATE FAITHFUL)
+         1. TRANG CHỦ (UNIFIED NEO-EDITORIAL HERO BANNER)
          ===================================================== -->
     <section id="trang-chu" class="frame-section">
-      <div class="dark-frame hero-frame">
-        <!-- Top Header inside Dark Frame -->
+      <div class="editorial-frame hero-frame">
+        <!-- Top Bar -->
         <div class="frame-topbar">
           <a href="#trang-chu" class="profile-chip">
-            <img
-              src="https://phong18112007.github.io/CV/assets/portrait.jpg"
-              alt="Ảnh đại diện Mai Huy Phong"
-              class="profile-chip__avatar"
-            />
+            <span class="monogram-sq" aria-hidden="true">MP</span>
             <div class="profile-chip__meta">
               <span class="profile-chip__handle">@maihuyphong</span>
-              <span class="profile-chip__sub">Sinh viên năm 2 • LHU</span>
+              <span class="profile-chip__sub">LHU • IT &amp; Digital Creator</span>
             </div>
           </a>
 
@@ -1664,7 +1880,7 @@ a {
           </nav>
 
           <div class="frame-topbar__actions">
-            <a href="#lien-he" class="pill-btn pill-btn--outline">Liên hệ</a>
+            <a href="#lien-he" class="pill-btn pill-btn--lime">Liên hệ ↗</a>
             <button
               type="button"
               class="menu-toggle"
@@ -1688,111 +1904,102 @@ a {
           <a href="#lien-he">Liên hệ</a>
         </div>
 
-        <!-- Inner Light Hero Card -->
-        <div class="light-card hero-card">
-          <div class="hero-card__sheen" aria-hidden="true"></div>
+        <!-- Split Hero Poster -->
+        <div class="hero-poster">
+          <!-- Left Studio Zine Block -->
+          <div class="hero-left">
+            <span class="crosshair crosshair--tl" aria-hidden="true">+</span>
+            <span class="crosshair crosshair--br" aria-hidden="true">+</span>
 
-          <div class="hero-grid">
-            <!-- Left Content -->
-            <div class="hero-copy">
-              <p class="eyebrow">Portfolio &amp; CV Cá Nhân</p>
-
-              <h1 class="hero-title">
-                <span class="hero-title__row">
-                  <span>Mai Huy Phong</span>
-                  <svg
-                    class="title-arrow"
-                    viewBox="0 0 110 18"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <line x1="0" y1="9" x2="103" y2="9" stroke="currentColor" stroke-width="2.2" />
-                    <path d="M97 3L106 9L97 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span>Công Nghệ Thông Tin</span>
-                <span>&amp; Sáng Tạo Số</span>
-              </h1>
-
-              <p class="hero-quote">
-                “Đồng Nai gạo trắng nước trong, ai đi đến đó thì không muốn về” — Sinh viên năm 2 tại Đại học Lạc Hồng (LHU), kết hợp tư duy logic lập trình và nghệ thuật thị giác.
-              </p>
-
-              <div class="hero-cta">
-                <a href="#gioi-thieu" class="pill-btn pill-btn--dark">Khám phá hồ sơ</a>
-                <a href="#du-an" class="text-link">Xem dự án</a>
-              </div>
+            <div class="sticker-pills">
+              <span class="sticker-pill sticker-pill--dark">Sinh viên năm 2 • LHU</span>
+              <span class="sticker-pill sticker-pill--violet-outline">18 · 11 · 2007 — Biên Hòa</span>
             </div>
 
-            <!-- Middle Square-Bullet Metadata Column -->
-            <ul class="hero-specs" aria-label="Thông tin tóm tắt">
-              <li>
-                <span class="sq-bullet" aria-hidden="true"></span>
-                <div>
-                  <strong>18 - 11 - 2007</strong>
-                  <span>Ngày sinh</span>
-                </div>
-              </li>
-              <li>
-                <span class="sq-bullet" aria-hidden="true"></span>
-                <div>
-                  <strong>Biên Hòa - Đồng Nai</strong>
-                  <span>Quê quán</span>
-                </div>
-              </li>
-              <li>
-                <span class="sq-bullet" aria-hidden="true"></span>
-                <div>
-                  <strong>Đại học Lạc Hồng</strong>
-                  <span>Sinh viên năm 2 (LHU)</span>
-                </div>
-              </li>
-            </ul>
-
-            <!-- Right Portrait with Concentric Ring & Floating Badge -->
-            <div class="hero-visual">
-              <div class="ring-backdrop" aria-hidden="true"></div>
-
-              <div class="portrait-frame">
-                <img
-                  src="https://phong18112007.github.io/CV/assets/portrait.jpg"
-                  alt="Chân dung Mai Huy Phong"
-                  class="portrait-frame__img"
-                />
-              </div>
-
-              <div class="speaker-pill">
-                <img
-                  src="https://phong18112007.github.io/CV/assets/portrait.jpg"
-                  alt=""
-                  class="speaker-pill__thumb"
+            <h1 class="hero-title">
+              <span class="hero-title__kicker">PORTFOLIO / CV CÁ NHÂN</span>
+              <span class="hero-title__name">
+                MAI HUY PHONG
+                <svg
+                  class="title-arrow"
+                  viewBox="0 0 92 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
-                />
-                <div class="speaker-pill__text">
-                  <strong>Mai Huy Phong</strong>
-                  <span>(LHU • IT &amp; Game RPG)</span>
-                </div>
+                >
+                  <line x1="0" y1="9" x2="85" y2="9" stroke="currentColor" stroke-width="2.5" />
+                  <path d="M79 3L88 9L79 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </h1>
+
+            <!-- Search-bar style highlight strip inspired by Lime poster -->
+            <div class="search-pill">
+              <span class="search-pill__icon" aria-hidden="true">⌕</span>
+              <span>Công Nghệ Thông Tin · Game RPG · Vẽ KTS &amp; Blender</span>
+            </div>
+
+            <p class="hero-quote">
+              “Đồng Nai gạo trắng nước trong, ai đi đến đó thì không muốn về” — Kết hợp tư duy lập trình logic và mỹ thuật số 2D/3D để tạo ra các sản phẩm game, hình ảnh và hệ thống trực quan.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#gioi-thieu" class="pill-btn pill-btn--violet">Khám phá hồ sơ ↗</a>
+              <a href="#du-an" class="pill-btn pill-btn--swipe">Xem dự án &gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Right Pure-Black Studio Banner Stage for New Portrait -->
+          <div class="hero-right">
+            <div class="hero-right__grid" aria-hidden="true"></div>
+            <div class="hero-right__violet-glow" aria-hidden="true"></div>
+
+            <div class="starburst-badge" aria-hidden="true">
+              <span>CV<br />2026</span>
+            </div>
+
+            <a href="#du-an" class="circle-arrow-btn" aria-label="Đi tới phần Dự án">↗</a>
+
+            <div class="banner-portrait">
+              <img
+                src="https://phong18112007.github.io/CV/assets/portrait.jpg"
+                alt="Banner chân dung Mai Huy Phong"
+                class="banner-portrait__img"
+              />
+            </div>
+
+            <div class="banner-caption">
+              <span class="banner-caption__dot" aria-hidden="true"></span>
+              <div>
+                <strong>Mai Huy Phong</strong>
+                <span>Khoa CNTT • Đại học Lạc Hồng</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Bar inside Hero Dark Frame -->
-        <div class="frame-bottombar">
-          <div class="frame-bottombar__item">
-            <span class="meta-cap">LIÊN HỆ NHANH:</span>
-            <a href="tel:0971004749" class="meta-val">0971 004 749</a>
+        <!-- 4-Column Palette Strip (Black / Violet / Lime / White) -->
+        <div class="palette-strip" aria-label="Tóm tắt 4 trụ cột">
+          <div class="palette-col palette-col--black">
+            <span class="palette-col__code">01 · BLACK / LHU</span>
+            <strong>Đại học Lạc Hồng</strong>
+            <span>Sinh viên năm 2 — CNTT</span>
           </div>
-
-          <a href="mailto:maihuyphong9@gmail.com" class="pill-btn pill-btn--outline-muted">
-            maihuyphong9@gmail.com
+          <div class="palette-col palette-col--violet">
+            <span class="palette-col__code">02 · VIOLET / GAME</span>
+            <strong>RPG Maker &amp; Logic</strong>
+            <span>Biên Niên Sử Ánh Sáng</span>
+          </div>
+          <div class="palette-col palette-col--lime">
+            <span class="palette-col__code">03 · LIME / ART</span>
+            <strong>Krita &amp; Blender</strong>
+            <span>Vẽ KTS · 2D/3D · SynthV</span>
+          </div>
+          <a href="tel:0971004749" class="palette-col palette-col--white">
+            <span class="palette-col__code">04 · WHITE / CONTACT</span>
+            <strong>0971 004 749</strong>
+            <span>maihuyphong9@gmail.com</span>
           </a>
-
-          <div class="frame-bottombar__item frame-bottombar__item--right">
-            <span class="meta-cap">ĐỊNH HƯỚNG:</span>
-            <span class="meta-val">Game RPG &amp; 2D/3D Art</span>
-          </div>
         </div>
       </div>
     </section>
@@ -1801,7 +2008,7 @@ a {
          2. GIỚI THIỆU BẢN THÂN
          ===================================================== -->
     <section id="gioi-thieu" class="frame-section">
-      <div class="dark-frame">
+      <div class="editorial-frame">
         <div class="section-header-bar">
           <div class="section-header-bar__left">
             <span class="section-index">01</span>
@@ -1810,16 +2017,16 @@ a {
               <h2 class="section-heading">Giới Thiệu Bản Thân</h2>
             </div>
           </div>
-          <span class="pill-tag">Thông tin • Học vấn • Kỹ năng</span>
+          <span class="pill-tag pill-tag--violet">Thông tin · Học vấn · Sở thích · Kỹ năng</span>
         </div>
 
-        <div class="light-card content-card">
+        <div class="studio-card content-card">
           <div class="about-grid">
-            <!-- Personal Info & Education -->
+            <!-- Personal Info, Education & Hobbies -->
             <div class="about-col">
               <div class="sub-panel">
                 <div class="sub-panel__head">
-                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <span class="sq-arrow" aria-hidden="true">↗</span>
                   <h3>Thông tin cá nhân</h3>
                 </div>
                 <dl class="info-list">
@@ -1840,7 +2047,7 @@ a {
 
               <div class="sub-panel">
                 <div class="sub-panel__head">
-                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <span class="sq-arrow" aria-hidden="true">↗</span>
                   <h3>Học vấn</h3>
                 </div>
                 <ul class="clean-timeline">
@@ -1861,13 +2068,14 @@ a {
                 </ul>
               </div>
 
-              <div class="sub-panel">
+              <div class="sub-panel sub-panel--lime-tint">
                 <div class="sub-panel__head">
-                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <span class="sq-arrow" aria-hidden="true">↗</span>
                   <h3>Sở thích</h3>
                 </div>
                 <div class="chip-group">
-                  <span class="mono-chip">Vẽ tranh kỹ thuật số</span>
+                  <span class="mono-chip mono-chip--lime">Vẽ tranh kỹ thuật số</span>
+                  <span class="mono-chip mono-chip--violet">Tìm hiểu Blender</span>
                   <span class="mono-chip">Vẽ tranh</span>
                   <span class="mono-chip">Thiết kế Game</span>
                   <span class="mono-chip">Nghe nhạc</span>
@@ -1879,7 +2087,7 @@ a {
             <div class="about-col">
               <div class="sub-panel sub-panel--tall">
                 <div class="sub-panel__head">
-                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <span class="sq-arrow" aria-hidden="true">↗</span>
                   <h3>Kỹ năng &amp; Năng lực</h3>
                 </div>
                 <p class="lead-copy">
@@ -1900,7 +2108,7 @@ a {
                       <strong>Lập trình cơ bản</strong>
                       <span>HTML, Java, C++</span>
                     </div>
-                    <span class="skill-badge">Nền tảng IT</span>
+                    <span class="skill-badge skill-badge--violet">Nền tảng IT</span>
                   </div>
 
                   <div class="skill-row">
@@ -1908,13 +2116,13 @@ a {
                       <strong>Đồ họa 3D &amp; Mỹ thuật số</strong>
                       <span>Blender (mức cơ bản), Krita</span>
                     </div>
-                    <span class="skill-badge">Sáng tạo</span>
+                    <span class="skill-badge skill-badge--lime">Sáng tạo</span>
                   </div>
 
                   <div class="skill-row">
                     <div class="skill-row__label">
                       <strong>Ứng dụng AI &amp; Âm nhạc số</strong>
-                      <span>Tận dụng AI trong thời đại số • Krita &amp; Synthesizer V</span>
+                      <span>Tận dụng AI trong thời đại số · Krita &amp; Synthesizer V</span>
                     </div>
                     <span class="skill-badge">Thích nghi</span>
                   </div>
@@ -1937,7 +2145,7 @@ a {
          3. KINH NGHIỆM
          ===================================================== -->
     <section id="kinh-nghiem" class="frame-section">
-      <div class="dark-frame">
+      <div class="editorial-frame">
         <div class="section-header-bar">
           <div class="section-header-bar__left">
             <span class="section-index">02</span>
@@ -1946,15 +2154,15 @@ a {
               <h2 class="section-heading">Kinh Nghiệm Công Việc</h2>
             </div>
           </div>
-          <span class="pill-tag">Sáng tạo có bản quyền • Freelance</span>
+          <span class="pill-tag pill-tag--lime">Sáng tạo có bản quyền · Freelance</span>
         </div>
 
-        <div class="light-card content-card">
+        <div class="studio-card content-card">
           <div class="exp-grid">
             <article class="exp-card">
               <div class="exp-card__top">
                 <span class="exp-num">01</span>
-                <span class="mono-chip mono-chip--dark">Minh họa &amp; Bản quyền</span>
+                <span class="mono-chip mono-chip--violet">Minh họa &amp; Bản quyền</span>
               </div>
               <h3>Thiết kế nhân vật &amp; Tranh minh họa</h3>
               <p>
@@ -1966,18 +2174,18 @@ a {
               </div>
             </article>
 
-            <article class="exp-card">
+            <article class="exp-card exp-card--dark">
               <div class="exp-card__top">
-                <span class="exp-num">02</span>
-                <span class="mono-chip mono-chip--dark">Dự án tự do</span>
+                <span class="exp-num exp-num--lime">02</span>
+                <span class="mono-chip mono-chip--lime">Dự án tự do</span>
               </div>
               <h3>Hỗ trợ dự án &amp; Công việc tự do</h3>
               <p>
                 Hỗ trợ các cá nhân và nhóm đang cần nhân lực kịp thời với mức thù lao linh hoạt theo từng dự án. Đây là môi trường rèn luyện kỹ năng mềm và khả năng giao tiếp hiệu quả cho sinh viên — chủ động về thời gian nhưng luôn giữ trọn trách nhiệm khi đã nhận việc.
               </p>
-              <div class="exp-card__foot">
-                <span class="sq-bullet" aria-hidden="true"></span>
-                <span>Linh hoạt thời gian • Trách nhiệm cao</span>
+              <div class="exp-card__foot exp-card__foot--light">
+                <span class="sq-bullet sq-bullet--lime" aria-hidden="true"></span>
+                <span>Linh hoạt thời gian · Trách nhiệm cao</span>
               </div>
             </article>
           </div>
@@ -1989,7 +2197,7 @@ a {
          4. DỰ ÁN CỦA TÔI
          ===================================================== -->
     <section id="du-an" class="frame-section">
-      <div class="dark-frame">
+      <div class="editorial-frame">
         <div class="section-header-bar">
           <div class="section-header-bar__left">
             <span class="section-index">03</span>
@@ -1998,15 +2206,15 @@ a {
               <h2 class="section-heading">Dự Án Của Tôi</h2>
             </div>
           </div>
-          <span class="pill-tag">Game RPG • Giải Mê Cung (BFS/DFS) • MV Nhạc</span>
+          <span class="pill-tag pill-tag--violet">Game RPG · Giải Mê Cung (BFS/DFS) · MV Nhạc</span>
         </div>
 
-        <div class="light-card content-card">
+        <div class="studio-card content-card">
           <!-- Featured Project 1: RPG Game -->
           <div class="project-block">
             <div class="project-hero">
               <div class="project-hero__intro">
-                <p class="eyebrow">Dự án 01 • Game RPG Pixel</p>
+                <span class="sticker-pill sticker-pill--dark">Dự án 01 · Game RPG Pixel</span>
                 <h3>Biên Niên Sử Ánh Sáng — Quá trình phát triển Game RPG</h3>
                 <p>
                   Đây là dự án xuất phát từ đam mê cá nhân về phát triển game thể loại <strong>RPG Pixel</strong>. Kịch bản luôn được xây dựng bài bản trước khi bắt tay vào gameplay. Để tạo ra một tựa game chỉn chu, tôi kết hợp cùng những người bạn đảm nhận các vai trò cốt lõi (lên ý tưởng, xây dựng cơ chế, test game, minh họa nhân vật và tài nguyên), đồng thời ứng dụng AI hợp lý trong quá trình phát triển.
@@ -2019,7 +2227,7 @@ a {
               <div class="project-hero__team">
                 <div class="sub-panel sub-panel--compact">
                   <div class="sub-panel__head">
-                    <span class="sq-bullet" aria-hidden="true"></span>
+                    <span class="sq-arrow" aria-hidden="true">↗</span>
                     <h4>Hạng mục triển khai</h4>
                   </div>
                   <ul class="bullet-list">
@@ -2038,7 +2246,7 @@ a {
               <div class="pipeline-grid">
                 <div class="pipeline-step">
                   <div class="pipeline-step__top">
-                    <span class="step-badge">01</span>
+                    <span class="step-badge step-badge--lime">01</span>
                     <svg class="step-arrow" viewBox="0 0 36 12" fill="none" aria-hidden="true">
                       <line x1="0" y1="6" x2="31" y2="6" stroke="currentColor" stroke-width="1.5" />
                       <path d="M27 2L32 6L27 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -2050,7 +2258,7 @@ a {
 
                 <div class="pipeline-step">
                   <div class="pipeline-step__top">
-                    <span class="step-badge">02</span>
+                    <span class="step-badge step-badge--violet">02</span>
                     <svg class="step-arrow" viewBox="0 0 36 12" fill="none" aria-hidden="true">
                       <line x1="0" y1="6" x2="31" y2="6" stroke="currentColor" stroke-width="1.5" />
                       <path d="M27 2L32 6L27 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -2074,7 +2282,7 @@ a {
 
                 <div class="pipeline-step">
                   <div class="pipeline-step__top">
-                    <span class="step-badge">04</span>
+                    <span class="step-badge step-badge--lime">04</span>
                   </div>
                   <h4>Xuất bản</h4>
                   <p>Hoàn thiện bản dựng chỉn chu, sẵn sàng thử thách người chơi RPG.</p>
@@ -2086,7 +2294,7 @@ a {
             <div class="media-section">
               <div class="media-section__head">
                 <span class="media-section__title">Hình ảnh minh họa dự án Game</span>
-                <span class="media-section__hint">Bấm vào ảnh để xem rõ hơn</span>
+                <span class="media-section__hint">Bấm vào ảnh để phóng to ↗</span>
               </div>
               <div class="media-grid media-grid--4">
                 <button
@@ -2158,7 +2366,7 @@ a {
           <div class="project-block">
             <div class="project-hero">
               <div class="project-hero__intro">
-                <p class="eyebrow">Dự án 02 • Cấu trúc dữ liệu &amp; Giải thuật</p>
+                <span class="sticker-pill sticker-pill--violet">Dự án 02 · Cấu trúc dữ liệu &amp; Giải thuật</span>
                 <h3>Hệ thống Tạo &amp; Giải Mê Cung (Maze Solver &amp; Generator)</h3>
                 <p>
                   Ứng dụng mô phỏng trực quan bài toán tìm đường trong mê cung (Đề tài 15), biểu diễn mê cung dưới dạng <strong>ma trận 2D</strong> (đồ thị vô hướng không trọng số) và đối chiếu trực tiếp hai thuật toán duyệt đồ thị cốt lõi: <strong>BFS</strong> (Hàng đợi Queue FIFO — luôn tìm ra đường đi ngắn nhất) và <strong>DFS</strong> (Ngăn xếp Stack LIFO / đệ quy — đi sâu theo nhánh và quay lui).
@@ -2171,7 +2379,7 @@ a {
               <div class="project-hero__team">
                 <div class="sub-panel sub-panel--compact">
                   <div class="sub-panel__head">
-                    <span class="sq-bullet" aria-hidden="true"></span>
+                    <span class="sq-arrow" aria-hidden="true">↗</span>
                     <h4>Công nghệ &amp; Tính năng</h4>
                   </div>
                   <ul class="bullet-list">
@@ -2187,7 +2395,7 @@ a {
             <div class="media-section">
               <div class="media-section__head">
                 <span class="media-section__title">Ảnh chụp màn hình hệ thống thực tế</span>
-                <span class="media-section__hint">Bấm vào ảnh để xem rõ hơn</span>
+                <span class="media-section__hint">Bấm vào ảnh để phóng to ↗</span>
               </div>
               <div class="media-grid media-grid--2">
                 <button
@@ -2226,7 +2434,7 @@ a {
           <!-- Secondary Creative Project -->
           <div class="sub-panel project-secondary">
             <div class="project-secondary__text">
-              <span class="mono-chip mono-chip--dark">Dự án 03 • Âm nhạc &amp; Hoạt họa</span>
+              <span class="mono-chip mono-chip--lime">Dự án 03 · Âm nhạc &amp; Hoạt họa</span>
               <h4>Sáng tác &amp; Dựng MV nhạc thương mại (Krita &amp; Synthesizer V)</h4>
               <p>
                 Kết hợp khả năng quan sát, vẽ minh họa bằng <strong>Krita</strong> và tổng hợp giọng hát với <strong>Synthesizer V</strong> để sáng tác và sản xuất các MV nhạc mang tính nghệ thuật và thương mại.
@@ -2241,7 +2449,7 @@ a {
          5. TRIẾT LÝ SỐNG
          ===================================================== -->
     <section id="triet-ly-song" class="frame-section">
-      <div class="dark-frame">
+      <div class="editorial-frame">
         <div class="section-header-bar">
           <div class="section-header-bar__left">
             <span class="section-index">04</span>
@@ -2250,15 +2458,15 @@ a {
               <h2 class="section-heading">Triết Lý Sống</h2>
             </div>
           </div>
-          <span class="pill-tag">Quan điểm công việc • Quan điểm sống</span>
+          <span class="pill-tag pill-tag--lime">Quan điểm công việc · Quan điểm sống</span>
         </div>
 
-        <div class="light-card content-card">
+        <div class="studio-card content-card">
           <div class="philosophy-grid">
             <!-- Work Philosophy -->
             <article class="philosophy-card">
               <div class="sub-panel__head">
-                <span class="sq-bullet" aria-hidden="true"></span>
+                <span class="sq-arrow" aria-hidden="true">↗</span>
                 <h3>Quan điểm công việc</h3>
               </div>
 
@@ -2277,11 +2485,11 @@ a {
             <!-- Life Philosophy -->
             <article class="philosophy-card philosophy-card--dark">
               <div class="sub-panel__head">
-                <span class="sq-bullet sq-bullet--light" aria-hidden="true"></span>
+                <span class="sq-arrow sq-arrow--lime" aria-hidden="true">↗</span>
                 <h3>Quan điểm sống</h3>
               </div>
 
-              <blockquote class="editorial-quote editorial-quote--light">
+              <blockquote class="editorial-quote editorial-quote--lime">
                 “Thích nghi là cách duy nhất để sinh tồn trong xã hội hiện đại.”
               </blockquote>
 
@@ -2313,17 +2521,17 @@ a {
          6. LIÊN HỆ & FOOTER
          ===================================================== -->
     <footer id="lien-he" class="frame-section footer-section">
-      <div class="dark-frame footer-frame">
-        <div class="light-card contact-card">
-          <div class="contact-card__left">
-            <p class="eyebrow">Kết nối &amp; Hợp tác</p>
+      <div class="editorial-frame footer-frame">
+        <div class="contact-banner">
+          <div class="contact-banner__left">
+            <span class="sticker-pill sticker-pill--lime">KẾT NỐI &amp; HỢP TÁC</span>
             <h2>Liên hệ với tôi khi bạn có nhu cầu</h2>
             <p class="contact-warning">
               (Lưu ý: mọi email hay số điện thoại chủ động gọi là lừa đảo, mong mọi người chú ý)
             </p>
           </div>
 
-          <div class="contact-card__right">
+          <div class="contact-banner__right">
             <div class="contact-item">
               <span class="contact-item__label">Số điện thoại (SĐT)</span>
               <div class="contact-item__row">
@@ -2358,7 +2566,7 @@ a {
           </div>
         </div>
 
-        <div class="frame-bottombar footer-bottombar">
+        <div class="frame-bottombar">
           <div class="frame-bottombar__item">
             <span class="meta-cap">PORTFOLIO:</span>
             <span class="meta-val">Mai Huy Phong</span>
@@ -2368,7 +2576,7 @@ a {
 
           <div class="frame-bottombar__item frame-bottombar__item--right">
             <span class="meta-cap">ĐẠI HỌC LẠC HỒNG:</span>
-            <span class="meta-val">Biên Hòa • Đồng Nai</span>
+            <span class="meta-val">Biên Hòa · Đồng Nai</span>
           </div>
         </div>
       </div>

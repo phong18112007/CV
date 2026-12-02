@@ -6,28 +6,25 @@
   <title>Mai Huy Phong — Portfolio &amp; CV Cá Nhân</title>
   <meta
     name="description"
-    content="Portfolio và CV cá nhân của Mai Huy Phong — Sinh viên năm 2 khoa Công Nghệ Thông Tin tại Đại học Lạc Hồng (LHU). Lập trình, Thiết kế Game RPG Pixel, Đồ họa 2D/3D."
+    content="Portfolio và CV cá nhân của Mai Huy Phong — Sinh viên năm 2 khoa Công Nghệ Thông Tin tại Đại học Lạc Hồng (LHU). Lập trình Game RPG, Đồ họa 2D/3D, Krita &amp; Blender."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle outer canvas decorative rings matching template -->
-  <div class="bg-rings" aria-hidden="true">
-    <span class="bg-ring bg-ring--tr"></span>
-    <span class="bg-ring bg-ring--bl"></span>
-  </div>
+  <!-- Subtle technical grid backdrop -->
+  <div class="bg-grid" aria-hidden="true"></div>
 
   <!-- Sticky compact navigation when scrolling past hero -->
   <header class="floating-nav" id="floatingNav" aria-label="Điều hướng nhanh">
     <div class="floating-nav__inner">
       <a href="#trang-chu" class="floating-nav__brand">
-        <img src="assets/portrait.jpg" alt="Mai Huy Phong" />
+        <span class="monogram-sq monogram-sq--sm">MP</span>
         <span>@maihuyphong</span>
       </a>
       <nav class="floating-nav__links">
@@ -37,27 +34,23 @@
         <a href="#du-an" data-nav="du-an">Dự án</a>
         <a href="#triet-ly-song" data-nav="triet-ly-song">Triết lý sống</a>
       </nav>
-      <a href="#lien-he" class="pill-btn pill-btn--outline-sm">Liên hệ</a>
+      <a href="#lien-he" class="pill-btn pill-btn--lime-sm">Liên hệ ↗</a>
     </div>
   </header>
 
   <main class="page-shell">
     <!-- =====================================================
-         1. TRANG CHỦ (HERO FRAME - TEMPLATE FAITHFUL)
+         1. TRANG CHỦ (UNIFIED NEO-EDITORIAL HERO BANNER)
          ===================================================== -->
     <section id="trang-chu" class="frame-section">
-      <div class="dark-frame hero-frame">
-        <!-- Top Header inside Dark Frame -->
+      <div class="editorial-frame hero-frame">
+        <!-- Top Bar -->
         <div class="frame-topbar">
           <a href="#trang-chu" class="profile-chip">
-            <img
-              src="assets/portrait.jpg"
-              alt="Ảnh đại diện Mai Huy Phong"
-              class="profile-chip__avatar"
-            />
+            <span class="monogram-sq" aria-hidden="true">MP</span>
             <div class="profile-chip__meta">
               <span class="profile-chip__handle">@maihuyphong</span>
-              <span class="profile-chip__sub">Sinh viên năm 2 • LHU</span>
+              <span class="profile-chip__sub">LHU • IT &amp; Digital Creator</span>
             </div>
           </a>
 
@@ -70,7 +63,7 @@
           </nav>
 
           <div class="frame-topbar__actions">
-            <a href="#lien-he" class="pill-btn pill-btn--outline">Liên hệ</a>
+            <a href="#lien-he" class="pill-btn pill-btn--lime">Liên hệ ↗</a>
             <button
               type="button"
               class="menu-toggle"
@@ -94,111 +87,102 @@
           <a href="#lien-he">Liên hệ</a>
         </div>
 
-        <!-- Inner Light Hero Card -->
-        <div class="light-card hero-card">
-          <div class="hero-card__sheen" aria-hidden="true"></div>
+        <!-- Split Hero Poster -->
+        <div class="hero-poster">
+          <!-- Left Studio Zine Block -->
+          <div class="hero-left">
+            <span class="crosshair crosshair--tl" aria-hidden="true">+</span>
+            <span class="crosshair crosshair--br" aria-hidden="true">+</span>
 
-          <div class="hero-grid">
-            <!-- Left Content -->
-            <div class="hero-copy">
-              <p class="eyebrow">Portfolio &amp; CV Cá Nhân</p>
-
-              <h1 class="hero-title">
-                <span class="hero-title__row">
-                  <span>Mai Huy Phong</span>
-                  <svg
-                    class="title-arrow"
-                    viewBox="0 0 110 18"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <line x1="0" y1="9" x2="103" y2="9" stroke="currentColor" stroke-width="2.2" />
-                    <path d="M97 3L106 9L97 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span>Công Nghệ Thông Tin</span>
-                <span>&amp; Sáng Tạo Số</span>
-              </h1>
-
-              <p class="hero-quote">
-                “Đồng Nai gạo trắng nước trong, ai đi đến đó thì không muốn về” — Sinh viên năm 2 tại Đại học Lạc Hồng (LHU), kết hợp tư duy logic lập trình và nghệ thuật thị giác.
-              </p>
-
-              <div class="hero-cta">
-                <a href="#gioi-thieu" class="pill-btn pill-btn--dark">Khám phá hồ sơ</a>
-                <a href="#du-an" class="text-link">Xem dự án</a>
-              </div>
+            <div class="sticker-pills">
+              <span class="sticker-pill sticker-pill--dark">Sinh viên năm 2 • LHU</span>
+              <span class="sticker-pill sticker-pill--violet-outline">18 · 11 · 2007 — Biên Hòa</span>
             </div>
 
-            <!-- Middle Square-Bullet Metadata Column -->
-            <ul class="hero-specs" aria-label="Thông tin tóm tắt">
-              <li>
-                <span class="sq-bullet" aria-hidden="true"></span>
-                <div>
-                  <strong>18 - 11 - 2007</strong>
-                  <span>Ngày sinh</span>
-                </div>
-              </li>
-              <li>
-                <span class="sq-bullet" aria-hidden="true"></span>
-                <div>
-                  <strong>Biên Hòa - Đồng Nai</strong>
-                  <span>Quê quán</span>
-                </div>
-              </li>
-              <li>
-                <span class="sq-bullet" aria-hidden="true"></span>
-                <div>
-                  <strong>Đại học Lạc Hồng</strong>
-                  <span>Sinh viên năm 2 (LHU)</span>
-                </div>
-              </li>
-            </ul>
-
-            <!-- Right Portrait with Concentric Ring & Floating Badge -->
-            <div class="hero-visual">
-              <div class="ring-backdrop" aria-hidden="true"></div>
-
-              <div class="portrait-frame">
-                <img
-                  src="assets/portrait.jpg"
-                  alt="Chân dung Mai Huy Phong"
-                  class="portrait-frame__img"
-                />
-              </div>
-
-              <div class="speaker-pill">
-                <img
-                  src="assets/portrait.jpg"
-                  alt=""
-                  class="speaker-pill__thumb"
+            <h1 class="hero-title">
+              <span class="hero-title__kicker">PORTFOLIO / CV CÁ NHÂN</span>
+              <span class="hero-title__name">
+                MAI HUY PHONG
+                <svg
+                  class="title-arrow"
+                  viewBox="0 0 92 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
-                />
-                <div class="speaker-pill__text">
-                  <strong>Mai Huy Phong</strong>
-                  <span>(LHU • IT &amp; Game RPG)</span>
-                </div>
+                >
+                  <line x1="0" y1="9" x2="85" y2="9" stroke="currentColor" stroke-width="2.5" />
+                  <path d="M79 3L88 9L79 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </h1>
+
+            <!-- Search-bar style highlight strip inspired by Lime poster -->
+            <div class="search-pill">
+              <span class="search-pill__icon" aria-hidden="true">⌕</span>
+              <span>Công Nghệ Thông Tin · Game RPG · Vẽ KTS &amp; Blender</span>
+            </div>
+
+            <p class="hero-quote">
+              “Đồng Nai gạo trắng nước trong, ai đi đến đó thì không muốn về” — Kết hợp tư duy lập trình logic và mỹ thuật số 2D/3D để tạo ra các sản phẩm game, hình ảnh và hệ thống trực quan.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#gioi-thieu" class="pill-btn pill-btn--violet">Khám phá hồ sơ ↗</a>
+              <a href="#du-an" class="pill-btn pill-btn--swipe">Xem dự án &gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Right Pure-Black Studio Banner Stage for New Portrait -->
+          <div class="hero-right">
+            <div class="hero-right__grid" aria-hidden="true"></div>
+            <div class="hero-right__violet-glow" aria-hidden="true"></div>
+
+            <div class="starburst-badge" aria-hidden="true">
+              <span>CV<br />2026</span>
+            </div>
+
+            <a href="#du-an" class="circle-arrow-btn" aria-label="Đi tới phần Dự án">↗</a>
+
+            <div class="banner-portrait">
+              <img
+                src="assets/portrait.jpg"
+                alt="Banner chân dung Mai Huy Phong"
+                class="banner-portrait__img"
+              />
+            </div>
+
+            <div class="banner-caption">
+              <span class="banner-caption__dot" aria-hidden="true"></span>
+              <div>
+                <strong>Mai Huy Phong</strong>
+                <span>Khoa CNTT • Đại học Lạc Hồng</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Bar inside Hero Dark Frame -->
-        <div class="frame-bottombar">
-          <div class="frame-bottombar__item">
-            <span class="meta-cap">LIÊN HỆ NHANH:</span>
-            <a href="tel:0971004749" class="meta-val">0971 004 749</a>
+        <!-- 4-Column Palette Strip (Black / Violet / Lime / White) -->
+        <div class="palette-strip" aria-label="Tóm tắt 4 trụ cột">
+          <div class="palette-col palette-col--black">
+            <span class="palette-col__code">01 · BLACK / LHU</span>
+            <strong>Đại học Lạc Hồng</strong>
+            <span>Sinh viên năm 2 — CNTT</span>
           </div>
-
-          <a href="mailto:maihuyphong9@gmail.com" class="pill-btn pill-btn--outline-muted">
-            maihuyphong9@gmail.com
+          <div class="palette-col palette-col--violet">
+            <span class="palette-col__code">02 · VIOLET / GAME</span>
+            <strong>RPG Maker &amp; Logic</strong>
+            <span>Biên Niên Sử Ánh Sáng</span>
+          </div>
+          <div class="palette-col palette-col--lime">
+            <span class="palette-col__code">03 · LIME / ART</span>
+            <strong>Krita &amp; Blender</strong>
+            <span>Vẽ KTS · 2D/3D · SynthV</span>
+          </div>
+          <a href="tel:0971004749" class="palette-col palette-col--white">
+            <span class="palette-col__code">04 · WHITE / CONTACT</span>
+            <strong>0971 004 749</strong>
+            <span>maihuyphong9@gmail.com</span>
           </a>
-
-          <div class="frame-bottombar__item frame-bottombar__item--right">
-            <span class="meta-cap">ĐỊNH HƯỚNG:</span>
-            <span class="meta-val">Game RPG &amp; 2D/3D Art</span>
-          </div>
         </div>
       </div>
     </section>
@@ -207,7 +191,7 @@
          2. GIỚI THIỆU BẢN THÂN
          ===================================================== -->
     <section id="gioi-thieu" class="frame-section">
-      <div class="dark-frame">
+      <div class="editorial-frame">
         <div class="section-header-bar">
           <div class="section-header-bar__left">
             <span class="section-index">01</span>
@@ -216,16 +200,16 @@
               <h2 class="section-heading">Giới Thiệu Bản Thân</h2>
             </div>
           </div>
-          <span class="pill-tag">Thông tin • Học vấn • Kỹ năng</span>
+          <span class="pill-tag pill-tag--violet">Thông tin · Học vấn · Sở thích · Kỹ năng</span>
         </div>
 
-        <div class="light-card content-card">
+        <div class="studio-card content-card">
           <div class="about-grid">
-            <!-- Personal Info & Education -->
+            <!-- Personal Info, Education & Hobbies -->
             <div class="about-col">
               <div class="sub-panel">
                 <div class="sub-panel__head">
-                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <span class="sq-arrow" aria-hidden="true">↗</span>
                   <h3>Thông tin cá nhân</h3>
                 </div>
                 <dl class="info-list">
@@ -246,7 +230,7 @@
 
               <div class="sub-panel">
                 <div class="sub-panel__head">
-                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <span class="sq-arrow" aria-hidden="true">↗</span>
                   <h3>Học vấn</h3>
                 </div>
                 <ul class="clean-timeline">
@@ -267,13 +251,14 @@
                 </ul>
               </div>
 
-              <div class="sub-panel">
+              <div class="sub-panel sub-panel--lime-tint">
                 <div class="sub-panel__head">
-                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <span class="sq-arrow" aria-hidden="true">↗</span>
                   <h3>Sở thích</h3>
                 </div>
                 <div class="chip-group">
-                  <span class="mono-chip">Vẽ tranh kỹ thuật số</span>
+                  <span class="mono-chip mono-chip--lime">Vẽ tranh kỹ thuật số</span>
+                  <span class="mono-chip mono-chip--violet">Tìm hiểu Blender</span>
                   <span class="mono-chip">Vẽ tranh</span>
                   <span class="mono-chip">Thiết kế Game</span>
                   <span class="mono-chip">Nghe nhạc</span>
@@ -285,7 +270,7 @@
             <div class="about-col">
               <div class="sub-panel sub-panel--tall">
                 <div class="sub-panel__head">
-                  <span class="sq-bullet" aria-hidden="true"></span>
+                  <span class="sq-arrow" aria-hidden="true">↗</span>
                   <h3>Kỹ năng &amp; Năng lực</h3>
                 </div>
                 <p class="lead-copy">
@@ -306,7 +291,7 @@
                       <strong>Lập trình cơ bản</strong>
                       <span>HTML, Java, C++</span>
                     </div>
-                    <span class="skill-badge">Nền tảng IT</span>
+                    <span class="skill-badge skill-badge--violet">Nền tảng IT</span>
                   </div>
 
                   <div class="skill-row">
@@ -314,13 +299,13 @@
                       <strong>Đồ họa 3D &amp; Mỹ thuật số</strong>
                       <span>Blender (mức cơ bản), Krita</span>
                     </div>
-                    <span class="skill-badge">Sáng tạo</span>
+                    <span class="skill-badge skill-badge--lime">Sáng tạo</span>
                   </div>
 
                   <div class="skill-row">
                     <div class="skill-row__label">
                       <strong>Ứng dụng AI &amp; Âm nhạc số</strong>
-                      <span>Tận dụng AI trong thời đại số • Krita &amp; Synthesizer V</span>
+                      <span>Tận dụng AI trong thời đại số · Krita &amp; Synthesizer V</span>
                     </div>
                     <span class="skill-badge">Thích nghi</span>
                   </div>
@@ -343,7 +328,7 @@
          3. KINH NGHIỆM
          ===================================================== -->
     <section id="kinh-nghiem" class="frame-section">
-      <div class="dark-frame">
+      <div class="editorial-frame">
         <div class="section-header-bar">
           <div class="section-header-bar__left">
             <span class="section-index">02</span>
@@ -352,15 +337,15 @@
               <h2 class="section-heading">Kinh Nghiệm Công Việc</h2>
             </div>
           </div>
-          <span class="pill-tag">Sáng tạo có bản quyền • Freelance</span>
+          <span class="pill-tag pill-tag--lime">Sáng tạo có bản quyền · Freelance</span>
         </div>
 
-        <div class="light-card content-card">
+        <div class="studio-card content-card">
           <div class="exp-grid">
             <article class="exp-card">
               <div class="exp-card__top">
                 <span class="exp-num">01</span>
-                <span class="mono-chip mono-chip--dark">Minh họa &amp; Bản quyền</span>
+                <span class="mono-chip mono-chip--violet">Minh họa &amp; Bản quyền</span>
               </div>
               <h3>Thiết kế nhân vật &amp; Tranh minh họa</h3>
               <p>
@@ -372,18 +357,18 @@
               </div>
             </article>
 
-            <article class="exp-card">
+            <article class="exp-card exp-card--dark">
               <div class="exp-card__top">
-                <span class="exp-num">02</span>
-                <span class="mono-chip mono-chip--dark">Dự án tự do</span>
+                <span class="exp-num exp-num--lime">02</span>
+                <span class="mono-chip mono-chip--lime">Dự án tự do</span>
               </div>
               <h3>Hỗ trợ dự án &amp; Công việc tự do</h3>
               <p>
                 Hỗ trợ các cá nhân và nhóm đang cần nhân lực kịp thời với mức thù lao linh hoạt theo từng dự án. Đây là môi trường rèn luyện kỹ năng mềm và khả năng giao tiếp hiệu quả cho sinh viên — chủ động về thời gian nhưng luôn giữ trọn trách nhiệm khi đã nhận việc.
               </p>
-              <div class="exp-card__foot">
-                <span class="sq-bullet" aria-hidden="true"></span>
-                <span>Linh hoạt thời gian • Trách nhiệm cao</span>
+              <div class="exp-card__foot exp-card__foot--light">
+                <span class="sq-bullet sq-bullet--lime" aria-hidden="true"></span>
+                <span>Linh hoạt thời gian · Trách nhiệm cao</span>
               </div>
             </article>
           </div>
@@ -395,7 +380,7 @@
          4. DỰ ÁN CỦA TÔI
          ===================================================== -->
     <section id="du-an" class="frame-section">
-      <div class="dark-frame">
+      <div class="editorial-frame">
         <div class="section-header-bar">
           <div class="section-header-bar__left">
             <span class="section-index">03</span>
@@ -404,15 +389,15 @@
               <h2 class="section-heading">Dự Án Của Tôi</h2>
             </div>
           </div>
-          <span class="pill-tag">Game RPG • Giải Mê Cung (BFS/DFS) • MV Nhạc</span>
+          <span class="pill-tag pill-tag--violet">Game RPG · Giải Mê Cung (BFS/DFS) · MV Nhạc</span>
         </div>
 
-        <div class="light-card content-card">
+        <div class="studio-card content-card">
           <!-- Featured Project 1: RPG Game -->
           <div class="project-block">
             <div class="project-hero">
               <div class="project-hero__intro">
-                <p class="eyebrow">Dự án 01 • Game RPG Pixel</p>
+                <span class="sticker-pill sticker-pill--dark">Dự án 01 · Game RPG Pixel</span>
                 <h3>Biên Niên Sử Ánh Sáng — Quá trình phát triển Game RPG</h3>
                 <p>
                   Đây là dự án xuất phát từ đam mê cá nhân về phát triển game thể loại <strong>RPG Pixel</strong>. Kịch bản luôn được xây dựng bài bản trước khi bắt tay vào gameplay. Để tạo ra một tựa game chỉn chu, tôi kết hợp cùng những người bạn đảm nhận các vai trò cốt lõi (lên ý tưởng, xây dựng cơ chế, test game, minh họa nhân vật và tài nguyên), đồng thời ứng dụng AI hợp lý trong quá trình phát triển.
@@ -425,7 +410,7 @@
               <div class="project-hero__team">
                 <div class="sub-panel sub-panel--compact">
                   <div class="sub-panel__head">
-                    <span class="sq-bullet" aria-hidden="true"></span>
+                    <span class="sq-arrow" aria-hidden="true">↗</span>
                     <h4>Hạng mục triển khai</h4>
                   </div>
                   <ul class="bullet-list">
@@ -444,7 +429,7 @@
               <div class="pipeline-grid">
                 <div class="pipeline-step">
                   <div class="pipeline-step__top">
-                    <span class="step-badge">01</span>
+                    <span class="step-badge step-badge--lime">01</span>
                     <svg class="step-arrow" viewBox="0 0 36 12" fill="none" aria-hidden="true">
                       <line x1="0" y1="6" x2="31" y2="6" stroke="currentColor" stroke-width="1.5" />
                       <path d="M27 2L32 6L27 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -456,7 +441,7 @@
 
                 <div class="pipeline-step">
                   <div class="pipeline-step__top">
-                    <span class="step-badge">02</span>
+                    <span class="step-badge step-badge--violet">02</span>
                     <svg class="step-arrow" viewBox="0 0 36 12" fill="none" aria-hidden="true">
                       <line x1="0" y1="6" x2="31" y2="6" stroke="currentColor" stroke-width="1.5" />
                       <path d="M27 2L32 6L27 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -480,7 +465,7 @@
 
                 <div class="pipeline-step">
                   <div class="pipeline-step__top">
-                    <span class="step-badge">04</span>
+                    <span class="step-badge step-badge--lime">04</span>
                   </div>
                   <h4>Xuất bản</h4>
                   <p>Hoàn thiện bản dựng chỉn chu, sẵn sàng thử thách người chơi RPG.</p>
@@ -492,7 +477,7 @@
             <div class="media-section">
               <div class="media-section__head">
                 <span class="media-section__title">Hình ảnh minh họa dự án Game</span>
-                <span class="media-section__hint">Bấm vào ảnh để xem rõ hơn</span>
+                <span class="media-section__hint">Bấm vào ảnh để phóng to ↗</span>
               </div>
               <div class="media-grid media-grid--4">
                 <button
@@ -564,7 +549,7 @@
           <div class="project-block">
             <div class="project-hero">
               <div class="project-hero__intro">
-                <p class="eyebrow">Dự án 02 • Cấu trúc dữ liệu &amp; Giải thuật</p>
+                <span class="sticker-pill sticker-pill--violet">Dự án 02 · Cấu trúc dữ liệu &amp; Giải thuật</span>
                 <h3>Hệ thống Tạo &amp; Giải Mê Cung (Maze Solver &amp; Generator)</h3>
                 <p>
                   Ứng dụng mô phỏng trực quan bài toán tìm đường trong mê cung (Đề tài 15), biểu diễn mê cung dưới dạng <strong>ma trận 2D</strong> (đồ thị vô hướng không trọng số) và đối chiếu trực tiếp hai thuật toán duyệt đồ thị cốt lõi: <strong>BFS</strong> (Hàng đợi Queue FIFO — luôn tìm ra đường đi ngắn nhất) và <strong>DFS</strong> (Ngăn xếp Stack LIFO / đệ quy — đi sâu theo nhánh và quay lui).
@@ -577,7 +562,7 @@
               <div class="project-hero__team">
                 <div class="sub-panel sub-panel--compact">
                   <div class="sub-panel__head">
-                    <span class="sq-bullet" aria-hidden="true"></span>
+                    <span class="sq-arrow" aria-hidden="true">↗</span>
                     <h4>Công nghệ &amp; Tính năng</h4>
                   </div>
                   <ul class="bullet-list">
@@ -593,7 +578,7 @@
             <div class="media-section">
               <div class="media-section__head">
                 <span class="media-section__title">Ảnh chụp màn hình hệ thống thực tế</span>
-                <span class="media-section__hint">Bấm vào ảnh để xem rõ hơn</span>
+                <span class="media-section__hint">Bấm vào ảnh để phóng to ↗</span>
               </div>
               <div class="media-grid media-grid--2">
                 <button
@@ -632,7 +617,7 @@
           <!-- Secondary Creative Project -->
           <div class="sub-panel project-secondary">
             <div class="project-secondary__text">
-              <span class="mono-chip mono-chip--dark">Dự án 03 • Âm nhạc &amp; Hoạt họa</span>
+              <span class="mono-chip mono-chip--lime">Dự án 03 · Âm nhạc &amp; Hoạt họa</span>
               <h4>Sáng tác &amp; Dựng MV nhạc thương mại (Krita &amp; Synthesizer V)</h4>
               <p>
                 Kết hợp khả năng quan sát, vẽ minh họa bằng <strong>Krita</strong> và tổng hợp giọng hát với <strong>Synthesizer V</strong> để sáng tác và sản xuất các MV nhạc mang tính nghệ thuật và thương mại.
@@ -647,7 +632,7 @@
          5. TRIẾT LÝ SỐNG
          ===================================================== -->
     <section id="triet-ly-song" class="frame-section">
-      <div class="dark-frame">
+      <div class="editorial-frame">
         <div class="section-header-bar">
           <div class="section-header-bar__left">
             <span class="section-index">04</span>
@@ -656,15 +641,15 @@
               <h2 class="section-heading">Triết Lý Sống</h2>
             </div>
           </div>
-          <span class="pill-tag">Quan điểm công việc • Quan điểm sống</span>
+          <span class="pill-tag pill-tag--lime">Quan điểm công việc · Quan điểm sống</span>
         </div>
 
-        <div class="light-card content-card">
+        <div class="studio-card content-card">
           <div class="philosophy-grid">
             <!-- Work Philosophy -->
             <article class="philosophy-card">
               <div class="sub-panel__head">
-                <span class="sq-bullet" aria-hidden="true"></span>
+                <span class="sq-arrow" aria-hidden="true">↗</span>
                 <h3>Quan điểm công việc</h3>
               </div>
 
@@ -683,11 +668,11 @@
             <!-- Life Philosophy -->
             <article class="philosophy-card philosophy-card--dark">
               <div class="sub-panel__head">
-                <span class="sq-bullet sq-bullet--light" aria-hidden="true"></span>
+                <span class="sq-arrow sq-arrow--lime" aria-hidden="true">↗</span>
                 <h3>Quan điểm sống</h3>
               </div>
 
-              <blockquote class="editorial-quote editorial-quote--light">
+              <blockquote class="editorial-quote editorial-quote--lime">
                 “Thích nghi là cách duy nhất để sinh tồn trong xã hội hiện đại.”
               </blockquote>
 
@@ -719,17 +704,17 @@
          6. LIÊN HỆ & FOOTER
          ===================================================== -->
     <footer id="lien-he" class="frame-section footer-section">
-      <div class="dark-frame footer-frame">
-        <div class="light-card contact-card">
-          <div class="contact-card__left">
-            <p class="eyebrow">Kết nối &amp; Hợp tác</p>
+      <div class="editorial-frame footer-frame">
+        <div class="contact-banner">
+          <div class="contact-banner__left">
+            <span class="sticker-pill sticker-pill--lime">KẾT NỐI &amp; HỢP TÁC</span>
             <h2>Liên hệ với tôi khi bạn có nhu cầu</h2>
             <p class="contact-warning">
               (Lưu ý: mọi email hay số điện thoại chủ động gọi là lừa đảo, mong mọi người chú ý)
             </p>
           </div>
 
-          <div class="contact-card__right">
+          <div class="contact-banner__right">
             <div class="contact-item">
               <span class="contact-item__label">Số điện thoại (SĐT)</span>
               <div class="contact-item__row">
@@ -764,7 +749,7 @@
           </div>
         </div>
 
-        <div class="frame-bottombar footer-bottombar">
+        <div class="frame-bottombar">
           <div class="frame-bottombar__item">
             <span class="meta-cap">PORTFOLIO:</span>
             <span class="meta-val">Mai Huy Phong</span>
@@ -774,7 +759,7 @@
 
           <div class="frame-bottombar__item frame-bottombar__item--right">
             <span class="meta-cap">ĐẠI HỌC LẠC HỒNG:</span>
-            <span class="meta-val">Biên Hòa • Đồng Nai</span>
+            <span class="meta-val">Biên Hòa · Đồng Nai</span>
           </div>
         </div>
       </div>

@@ -1,9 +1,9 @@
 # Portfolio & CV Cá Nhân — Mai Huy Phong
 
-Trang web CV & Portfolio cá nhân được thiết kế theo phong cách tối giản hiện đại (dark charcoal frame kết hợp off-white card), đồng bộ màu sắc nhẹ nhàng, dễ nhìn và đầy đủ các chuyên mục:
+Trang web CV & Portfolio cá nhân được thiết kế theo phong cách kết hợp (Neo-Editorial / Swiss Grid / Zine) với bảng màu 4 sắc thái **Black (`#000000`) · Violet (`#7D39EB`) · Lime (`#C6FF33`) · White (`#FFFFFF`)**, hài hòa, rõ nét và đầy đủ các chuyên mục:
 
-- **Trang chủ**: Giới thiệu nhanh, chân dung cá nhân và thông tin nổi bật.
-- **Giới thiệu bản thân**: Thông tin cá nhân, học vấn (Đại học Lạc Hồng - LHU), sở thích, kỹ năng và định hướng 2D/3D.
+- **Trang chủ**: Banner chân dung nền đen studio mới, nhãn pill nổi bật và dải 4 trụ cột thông tin.
+- **Giới thiệu bản thân**: Thông tin cá nhân, học vấn (Đại học Lạc Hồng - LHU), sở thích (*Vẽ tranh kỹ thuật số*, *Tìm hiểu Blender*, *Vẽ tranh*, *Thiết kế Game*, *Nghe nhạc*), kỹ năng và định hướng 2D/3D.
 - **Kinh nghiệm**: Thiết kế nhân vật & tranh minh họa có bản quyền, hỗ trợ dự án tự do.
 - **Dự án**:
   - Game RPG Pixel *Biên Niên Sử Ánh Sáng* (RPG Maker MV) theo quy trình 4 giai đoạn kèm ảnh minh họa màn hình, gameplay HUD, đấu Boss và mã nguồn JS.
