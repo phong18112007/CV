@@ -564,6 +564,80 @@ a {
   pointer-events: none;
 }
 
+/* Concentric Circular Dot Halos Behind Portraits */
+.dot-halo {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.dot-halo--hero {
+  width: 420px;
+  height: 420px;
+  top: 47%;
+  left: 51%;
+  transform: translate(-50%, -50%);
+  opacity: 0.95;
+}
+
+.dot-halo--spotlight {
+  width: 360px;
+  height: 360px;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card:hover .dot-halo--spotlight,
+.spotlight-card:focus-visible .dot-halo--spotlight,
+.spotlight-card.is-revealed .dot-halo--spotlight {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.dot-halo__ring {
+  transform-origin: 200px 200px;
+}
+
+.dot-halo__ring--1 {
+  animation: dotSpinCW 30s linear infinite;
+}
+
+.dot-halo__ring--2 {
+  animation: dotSpinCCW 42s linear infinite;
+}
+
+.dot-halo__ring--3 {
+  animation: dotSpinCW 54s linear infinite;
+}
+
+.dot-halo__ring--4 {
+  animation: dotSpinCCW 64s linear infinite;
+}
+
+.dot-halo__ring--5 {
+  animation: dotSpinCW 72s linear infinite;
+}
+
+@keyframes dotSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dotSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
 .starburst-badge {
   position: absolute;
   top: 22px;
@@ -635,11 +709,14 @@ a {
 }
 
 .banner-portrait__img {
-  width: min(360px, 92%);
+  width: min(380px, 95%);
   max-height: 410px;
   object-fit: cover;
   object-position: center top;
   display: block;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 
 .banner-caption {
@@ -1004,23 +1081,83 @@ a {
   transform: translateY(8px);
 }
 
-/* Revealed Intro Text on Left */
+/* Revealed Intro Text on Left (Container stays mounted; children animate individually) */
 .spotlight-card__intro {
   position: relative;
   z-index: 3;
   width: min(560px, 56%);
-  opacity: 0;
-  transform: translateX(-34px);
   pointer-events: none;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
 }
 
 .spotlight-card:hover .spotlight-card__intro,
 .spotlight-card:focus-visible .spotlight-card__intro,
 .spotlight-card.is-revealed .spotlight-card__intro {
-  opacity: 1;
-  transform: translateX(0);
   pointer-events: auto;
+}
+
+/* Pills fly in from the left */
+.anim-fly-left {
+  opacity: 0;
+  transform: translateX(-90px) scale(0.92);
+  transition: opacity 0.26s ease 0ms, transform 0.3s ease 0ms;
+}
+
+.spotlight-card:hover .anim-fly-left,
+.spotlight-card:focus-visible .anim-fly-left,
+.spotlight-card.is-revealed .anim-fly-left {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  transition:
+    opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Text & cards rise smoothly upward from below */
+.anim-rise-up {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 0.25s ease 0ms, transform 0.3s ease 0ms;
+}
+
+.spotlight-card:hover .anim-rise-up,
+.spotlight-card:focus-visible .anim-rise-up,
+.spotlight-card.is-revealed .anim-rise-up {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered delays applied only on hover/reveal */
+.spotlight-card:hover .anim-delay-1,
+.spotlight-card:focus-visible .anim-delay-1,
+.spotlight-card.is-revealed .anim-delay-1 {
+  transition-delay: 110ms;
+}
+
+.spotlight-card:hover .anim-delay-2,
+.spotlight-card:focus-visible .anim-delay-2,
+.spotlight-card.is-revealed .anim-delay-2 {
+  transition-delay: 200ms;
+}
+
+.spotlight-card:hover .anim-delay-3,
+.spotlight-card:focus-visible .anim-delay-3,
+.spotlight-card.is-revealed .anim-delay-3 {
+  transition-delay: 250ms;
+}
+
+.spotlight-card:hover .anim-delay-4,
+.spotlight-card:focus-visible .anim-delay-4,
+.spotlight-card.is-revealed .anim-delay-4 {
+  transition-delay: 340ms;
+}
+
+.spotlight-card:hover .anim-delay-5,
+.spotlight-card:focus-visible .anim-delay-5,
+.spotlight-card.is-revealed .anim-delay-5 {
+  transition-delay: 430ms;
 }
 
 .spotlight-card__intro .sticker-pills {
@@ -1099,6 +1236,8 @@ a {
 }
 
 .spotlight-card__img {
+  position: relative;
+  z-index: 1;
   height: 100%;
   width: auto;
   max-width: none;
@@ -1983,8 +2122,8 @@ a {
    ===================================================== */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(34px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -2024,19 +2163,14 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .starburst-badge,
-  .spotlight-hint-dot {
+  .spotlight-hint-dot,
+  .dot-halo__ring {
     animation: none;
   }
 
   .reveal-on-scroll {
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-
-  .spotlight-card__figure,
-  .spotlight-card__intro,
-  .spotlight-card__glow {
     transition: none;
   }
 }

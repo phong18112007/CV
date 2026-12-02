@@ -149,15 +149,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealTargets.forEach((el) => revealObserver.observe(el));
 
-    // Ensure elements already near top become visible immediately
-    requestAnimationFrame(() => {
+    // Ensure elements already near top animate in smoothly after first paint
+    setTimeout(() => {
       revealTargets.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
+        if (rect.top < window.innerHeight * 0.96) {
           el.classList.add('is-visible');
         }
       });
-    });
+    }, 80);
   }
 
   // Copy contact details with iframe-safe fallback

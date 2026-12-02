@@ -140,6 +140,25 @@
             <div class="hero-right__grid" aria-hidden="true"></div>
             <div class="hero-right__violet-glow" aria-hidden="true"></div>
 
+            <!-- Concentric Circular Dot Halo Behind Portrait -->
+            <svg class="dot-halo dot-halo--hero" viewBox="0 0 400 400" aria-hidden="true">
+              <g class="dot-halo__ring dot-halo__ring--1">
+                <circle cx="200" cy="200" r="76" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round" />
+              </g>
+              <g class="dot-halo__ring dot-halo__ring--2">
+                <circle cx="200" cy="200" r="104" fill="none" stroke="#7D39EB" stroke-width="4.5" stroke-dasharray="1 16" stroke-linecap="round" />
+              </g>
+              <g class="dot-halo__ring dot-halo__ring--3">
+                <circle cx="200" cy="200" r="134" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="3.5" stroke-dasharray="1 18" stroke-linecap="round" />
+              </g>
+              <g class="dot-halo__ring dot-halo__ring--4">
+                <circle cx="200" cy="200" r="164" fill="none" stroke="#C6FF33" stroke-width="4" stroke-dasharray="1 22" stroke-linecap="round" />
+              </g>
+              <g class="dot-halo__ring dot-halo__ring--5">
+                <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2.5" stroke-dasharray="1 20" stroke-linecap="round" />
+              </g>
+            </svg>
+
             <div class="starburst-badge" aria-hidden="true">
               <span>CV<br />2026</span>
             </div>
@@ -230,14 +249,14 @@
             <!-- Intro Info Revealed on Left when Portrait Slides Right -->
             <div class="spotlight-card__intro">
               <div class="sticker-pills">
-                <span class="sticker-pill sticker-pill--lime">GIỚI THIỆU NHANH</span>
-                <span class="sticker-pill sticker-pill--violet">LHU • KHOA CNTT</span>
+                <span class="sticker-pill sticker-pill--lime anim-fly-left anim-delay-1">GIỚI THIỆU NHANH</span>
+                <span class="sticker-pill sticker-pill--violet anim-fly-left anim-delay-2">LHU • KHOA CNTT</span>
               </div>
-              <h3>Mai Huy Phong</h3>
-              <p class="spotlight-lead">
+              <h3 class="anim-rise-up anim-delay-3">Mai Huy Phong</h3>
+              <p class="spotlight-lead anim-rise-up anim-delay-4">
                 Sinh viên năm 2 tại <strong>Đại học Lạc Hồng (LHU)</strong>, sinh ngày <strong>18-11-2007</strong> tại <strong>Biên Hòa - Đồng Nai</strong>. Kết hợp tư duy lập trình logic (HTML, Java, C++, Python) với đam mê <strong>Vẽ tranh kỹ thuật số</strong>, <strong>Tìm hiểu Blender</strong> và thiết kế Game RPG.
               </p>
-              <div class="spotlight-stats">
+              <div class="spotlight-stats anim-rise-up anim-delay-5">
                 <div class="spotlight-stat">
                   <span>Định hướng</span>
                   <strong>3D Art · 2D Animation</strong>
@@ -251,6 +270,20 @@
 
             <!-- Transparent Cutout Portrait (Centered by default, slides right on hover) -->
             <div class="spotlight-card__figure">
+              <svg class="dot-halo dot-halo--spotlight" viewBox="0 0 400 400" aria-hidden="true">
+                <g class="dot-halo__ring dot-halo__ring--1">
+                  <circle cx="200" cy="200" r="76" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="3.2" stroke-dasharray="1 13" stroke-linecap="round" />
+                </g>
+                <g class="dot-halo__ring dot-halo__ring--2">
+                  <circle cx="200" cy="200" r="106" fill="none" stroke="#7D39EB" stroke-width="4.8" stroke-dasharray="1 16" stroke-linecap="round" />
+                </g>
+                <g class="dot-halo__ring dot-halo__ring--3">
+                  <circle cx="200" cy="200" r="136" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="3.5" stroke-dasharray="1 18" stroke-linecap="round" />
+                </g>
+                <g class="dot-halo__ring dot-halo__ring--4">
+                  <circle cx="200" cy="200" r="166" fill="none" stroke="#C6FF33" stroke-width="4.2" stroke-dasharray="1 22" stroke-linecap="round" />
+                </g>
+              </svg>
               <img
                 src="assets/portrait-cutout.png"
                 alt="Chân dung Mai Huy Phong"
