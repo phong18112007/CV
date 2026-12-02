@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Subtle technical grid backdrop -->
   <div class="bg-grid" aria-hidden="true"></div>
 
@@ -204,6 +207,58 @@
         </div>
 
         <div class="studio-card content-card">
+          <!-- Interactive Spotlight Reveal Card (Hover / Tap slides portrait right & reveals intro) -->
+          <div
+            class="spotlight-card"
+            id="spotlightCard"
+            tabindex="0"
+            role="button"
+            aria-expanded="false"
+            aria-label="Di chuột hoặc bấm vào ảnh để xem thông tin giới thiệu bản thân"
+          >
+            <div class="spotlight-card__grid" aria-hidden="true"></div>
+            <div class="spotlight-card__glow" aria-hidden="true"></div>
+            <div class="spotlight-card__watermark" aria-hidden="true">MAI HUY PHONG</div>
+
+            <!-- Hover/Tap Hint -->
+            <div class="spotlight-card__hint">
+              <span class="spotlight-hint-dot" aria-hidden="true"></span>
+              <span class="hint-desktop">Di chuột vào ảnh để mở hồ sơ →</span>
+              <span class="hint-mobile">Chạm vào ảnh để mở hồ sơ ↗</span>
+            </div>
+
+            <!-- Intro Info Revealed on Left when Portrait Slides Right -->
+            <div class="spotlight-card__intro">
+              <div class="sticker-pills">
+                <span class="sticker-pill sticker-pill--lime">GIỚI THIỆU NHANH</span>
+                <span class="sticker-pill sticker-pill--violet">LHU • KHOA CNTT</span>
+              </div>
+              <h3>Mai Huy Phong</h3>
+              <p class="spotlight-lead">
+                Sinh viên năm 2 tại <strong>Đại học Lạc Hồng (LHU)</strong>, sinh ngày <strong>18-11-2007</strong> tại <strong>Biên Hòa - Đồng Nai</strong>. Kết hợp tư duy lập trình logic (HTML, Java, C++, Python) với đam mê <strong>Vẽ tranh kỹ thuật số</strong>, <strong>Tìm hiểu Blender</strong> và thiết kế Game RPG.
+              </p>
+              <div class="spotlight-stats">
+                <div class="spotlight-stat">
+                  <span>Định hướng</span>
+                  <strong>3D Art · 2D Animation</strong>
+                </div>
+                <div class="spotlight-stat">
+                  <span>Công cụ yêu thích</span>
+                  <strong>Krita · Blender · SynthV</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transparent Cutout Portrait (Centered by default, slides right on hover) -->
+            <div class="spotlight-card__figure">
+              <img
+                src="assets/portrait-cutout.png"
+                alt="Chân dung Mai Huy Phong"
+                class="spotlight-card__img"
+              />
+            </div>
+          </div>
+
           <div class="about-grid">
             <!-- Personal Info, Education & Hobbies -->
             <div class="about-col">

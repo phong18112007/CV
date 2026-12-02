@@ -62,6 +62,19 @@ a {
   text-decoration: none;
 }
 
+/* Top Scroll Progress Indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet) 0%, var(--lime) 100%);
+  z-index: 250;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 /* Subtle architectural grid background */
 .bg-grid {
   position: fixed;
@@ -571,7 +584,20 @@ a {
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.15;
-  transform: rotate(-8deg);
+  animation: slowSpin 18s linear infinite;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-right:hover .starburst-badge {
+  animation-play-state: paused;
 }
 
 .circle-arrow-btn {
@@ -850,8 +876,237 @@ a {
 }
 
 /* =====================================================
-   ABOUT SECTION
+   ABOUT SECTION & INTERACTIVE SPOTLIGHT REVEAL
    ===================================================== */
+.spotlight-card {
+  position: relative;
+  min-height: 430px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-card);
+  background: var(--surface-dark);
+  border: 2px solid var(--black);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 34px 36px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 5px 5px 0 var(--black);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.spotlight-card:hover,
+.spotlight-card:focus-visible,
+.spotlight-card.is-revealed {
+  border-color: var(--violet);
+  box-shadow: 6px 6px 0 var(--violet);
+}
+
+.spotlight-card__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.spotlight-card__glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 57, 235, 0.32), rgba(198, 255, 51, 0.08) 48%, transparent 72%);
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card:hover .spotlight-card__glow,
+.spotlight-card:focus-visible .spotlight-card__glow,
+.spotlight-card.is-revealed .spotlight-card__glow {
+  left: 78%;
+}
+
+.spotlight-card__watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.045);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card:hover .spotlight-card__watermark,
+.spotlight-card:focus-visible .spotlight-card__watermark,
+.spotlight-card.is-revealed .spotlight-card__watermark {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.spotlight-card__hint {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 13, 16, 0.88);
+  border: 1px solid rgba(198, 255, 51, 0.55);
+  color: var(--lime);
+  font-size: 0.8rem;
+  font-weight: 700;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hint-mobile {
+  display: none;
+}
+
+.spotlight-hint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}
+
+.spotlight-card:hover .spotlight-card__hint,
+.spotlight-card:focus-visible .spotlight-card__hint,
+.spotlight-card.is-revealed .spotlight-card__hint {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Revealed Intro Text on Left */
+.spotlight-card__intro {
+  position: relative;
+  z-index: 3;
+  width: min(560px, 56%);
+  opacity: 0;
+  transform: translateX(-34px);
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+.spotlight-card:hover .spotlight-card__intro,
+.spotlight-card:focus-visible .spotlight-card__intro,
+.spotlight-card.is-revealed .spotlight-card__intro {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.spotlight-card__intro .sticker-pills {
+  margin-bottom: 12px;
+}
+
+.spotlight-card__intro h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.spotlight-lead {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #dcdce4;
+}
+
+.spotlight-lead strong {
+  color: var(--lime);
+}
+
+.spotlight-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.spotlight-stat {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.spotlight-stat span {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-light-muted);
+  margin-bottom: 2px;
+}
+
+.spotlight-stat strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--white);
+}
+
+/* Transparent Cutout Portrait: Centered -> Slides Right on Hover */
+.spotlight-card__figure {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 410px;
+  width: 260px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.spotlight-card:hover .spotlight-card__figure,
+.spotlight-card:focus-visible .spotlight-card__figure,
+.spotlight-card.is-revealed .spotlight-card__figure {
+  left: calc(100% - 28px);
+  transform: translateX(-100%) scale(1.03);
+}
+
+.spotlight-card__img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1.18fr;
@@ -1724,6 +1979,69 @@ a {
 }
 
 /* =====================================================
+   SCROLL REVEAL & MOTION POLISH
+   ===================================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-row {
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.skill-row:hover {
+  transform: translateX(4px);
+  border-color: var(--violet);
+  box-shadow: 3px 3px 0 var(--violet);
+}
+
+.pipeline-step {
+  transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.pipeline-step:hover {
+  transform: translateY(-3px);
+  border-color: var(--lime);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mono-chip {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.mono-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starburst-badge,
+  .spotlight-hint-dot {
+    animation: none;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .spotlight-card__figure,
+  .spotlight-card__intro,
+  .spotlight-card__glow {
+    transition: none;
+  }
+}
+
+/* =====================================================
    RESPONSIVE BREAKPOINTS
    ===================================================== */
 @media (max-width: 1120px) {
@@ -1764,6 +2082,15 @@ a {
   .media-grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .spotlight-card__intro {
+    width: min(460px, 60%);
+  }
+
+  .spotlight-card__figure {
+    height: 380px;
+    width: 230px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1795,6 +2122,46 @@ a {
 
   .banner-portrait__img {
     max-height: 340px;
+  }
+
+  .spotlight-card {
+    min-height: 390px;
+    padding: 24px 20px;
+    align-items: flex-start;
+  }
+
+  .hint-desktop {
+    display: none;
+  }
+
+  .hint-mobile {
+    display: inline;
+  }
+
+  .spotlight-card__intro {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(13, 13, 16, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .spotlight-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-card__figure {
+    height: 340px;
+    width: 205px;
+  }
+
+  .spotlight-card:hover .spotlight-card__figure,
+  .spotlight-card:focus-visible .spotlight-card__figure,
+  .spotlight-card.is-revealed .spotlight-card__figure {
+    left: calc(100% - 8px);
+    transform: translateX(-100%) scale(0.95);
+    opacity: 0.28;
   }
 
   .palette-strip,

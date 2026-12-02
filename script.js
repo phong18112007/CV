@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileDrawer = document.getElementById('mobileDrawer');
   const navLinks = document.querySelectorAll('[data-nav]');
   const sections = document.querySelectorAll('section[id], footer[id]');
+  const scrollProgress = document.getElementById('scrollProgress');
+  const spotlightCard = document.getElementById('spotlightCard');
 
   if (window.self !== window.top) {
     document.documentElement.classList.add('is-embedded');
@@ -37,23 +39,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Show compact floating nav when scrolled past hero (skip if iframe is stretched full-height)
-  if (floatingNav && heroSection) {
-    const toggleFloatingNav = () => {
+  // Top scroll progress bar + floating sticky navigation
+  const updateScrollUI = () => {
+    if (scrollProgress) {
+      if (window.innerHeight > 1400) {
+        scrollProgress.style.width = '0%';
+      } else {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        scrollProgress.style.width = `${pct}%`;
+      }
+    }
+
+    if (floatingNav && heroSection) {
       if (window.innerHeight > 1400) {
         floatingNav.classList.remove('is-visible');
         return;
       }
       const heroBottom = heroSection.getBoundingClientRect().bottom;
-      if (heroBottom < 180) {
-        floatingNav.classList.add('is-visible');
-      } else {
-        floatingNav.classList.remove('is-visible');
-      }
-    };
-    window.addEventListener('scroll', toggleFloatingNav, { passive: true });
-    toggleFloatingNav();
-  }
+      floatingNav.classList.toggle('is-visible', heroBottom < 180);
+    }
+  };
+
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  updateScrollUI();
 
   // Highlight active navigation link based on scroll position
   const setActiveNav = (id) => {
@@ -63,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
+    const navObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -76,8 +85,79 @@ document.addEventListener('DOMContentLoaded', () => {
         threshold: 0.05,
       }
     );
+    sections.forEach((sec) => navObserver.observe(sec));
+  }
 
-    sections.forEach((sec) => observer.observe(sec));
+  // Interactive Spotlight Reveal Card (click/tap toggle for touch + keyboard support)
+  if (spotlightCard) {
+    const toggleSpotlight = () => {
+      const revealed = spotlightCard.classList.toggle('is-revealed');
+      spotlightCard.setAttribute('aria-expanded', String(revealed));
+    };
+
+    spotlightCard.addEventListener('click', toggleSpotlight);
+    spotlightCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleSpotlight();
+      }
+    });
+  }
+
+  // Subtle Hero Banner mouse-follow glow parallax
+  const heroRight = document.querySelector('.hero-right');
+  const heroGlow = document.querySelector('.hero-right__violet-glow');
+  if (heroRight && heroGlow && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroRight.addEventListener('mousemove', (e) => {
+      const rect = heroRight.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 32;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 32;
+      heroGlow.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    heroRight.addEventListener('mouseleave', () => {
+      heroGlow.style.transform = '';
+    });
+  }
+
+  // Staggered Scroll-Reveal animations for cards and content blocks
+  const revealTargets = document.querySelectorAll(
+    '.spotlight-card, .sub-panel, .exp-card, .pipeline-step, .media-card, .philosophy-card, .contact-banner'
+  );
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stretchedEmbed = window.innerHeight > 1400;
+
+  if (!reducedMotion && !stretchedEmbed && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal-on-scroll');
+      el.style.setProperty('--reveal-delay', `${(idx % 4) * 55}ms`);
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.05,
+      }
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+
+    // Ensure elements already near top become visible immediately
+    requestAnimationFrame(() => {
+      revealTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add('is-visible');
+        }
+      });
+    });
   }
 
   // Copy contact details with iframe-safe fallback
