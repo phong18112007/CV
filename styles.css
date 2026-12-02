@@ -1083,6 +1083,219 @@ a {
   color: var(--ink-dark-muted);
 }
 
+.project-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-block code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.08);
+  color: var(--ink-dark);
+}
+
+.project-divider {
+  border: none;
+  border-top: 1px solid rgba(20, 20, 20, 0.12);
+  margin: 30px 0;
+}
+
+.media-section {
+  margin-top: 6px;
+  margin-bottom: 22px;
+}
+
+.project-block:last-of-type .media-section {
+  margin-bottom: 24px;
+}
+
+.media-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.media-section__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark);
+}
+
+.media-section__hint {
+  font-size: 0.78rem;
+  color: var(--ink-dark-muted);
+}
+
+.media-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.media-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.media-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.media-card {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--card-light-soft);
+  border: 1px solid var(--card-light-border);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.media-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 20, 20, 0.28);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+}
+
+.media-card__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #181818;
+  overflow: hidden;
+  border-bottom: 1px solid var(--card-light-border);
+}
+
+.media-card__thumb--wide {
+  aspect-ratio: 16 / 10;
+}
+
+.media-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.media-card:hover .media-card__thumb img {
+  transform: scale(1.03);
+}
+
+.media-card__cap {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.media-card__cap strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  line-height: 1.3;
+}
+
+.media-card__cap span {
+  font-size: 0.76rem;
+  color: var(--ink-dark-muted);
+  line-height: 1.4;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox__panel {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: min(960px, 100%);
+  max-height: 90vh;
+  background: #1b1b1b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox__panel img {
+  max-height: calc(90vh - 86px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.lightbox__panel figcaption {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  text-align: center;
+  padding: 2px 10px 4px;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(18, 18, 18, 0.85);
+  color: var(--ink-light);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.lightbox__close:hover {
+  background: var(--ink-light);
+  color: var(--ink-dark);
+}
+
 /* =====================================================
    PHILOSOPHY SECTION
    ===================================================== */
@@ -1293,7 +1506,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .pipeline-grid {
+  .pipeline-grid,
+  .media-grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1337,7 +1551,9 @@ a {
     height: 266px;
   }
 
-  .pipeline-grid {
+  .pipeline-grid,
+  .media-grid--4,
+  .media-grid--2 {
     grid-template-columns: 1fr;
   }
 

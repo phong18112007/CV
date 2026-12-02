@@ -76,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.classList.remove('is-copied');
         }, 1800);
       } catch {
-        // Fallback if clipboard API is unavailable
         const range = document.createRange();
         const siblingLink = btn.previousElementSibling;
         if (siblingLink) {
@@ -88,4 +87,40 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Lightbox image preview for project screenshots
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    const closeLightbox = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    };
+
+    document.querySelectorAll('[data-lightbox-img]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.getAttribute('data-lightbox-img');
+        const cap = trigger.getAttribute('data-lightbox-caption') || '';
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = cap;
+        lightboxCaption.textContent = cap;
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  }
 });
