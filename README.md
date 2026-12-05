@@ -8,7 +8,6 @@ Trang web CV & Portfolio cá nhân được thiết kế theo phong cách kết 
 - **Dự án**:
   - Game RPG Pixel *Biên Niên Sử Ánh Sáng* (RPG Maker MV) theo quy trình 4 giai đoạn kèm ảnh minh họa màn hình, gameplay HUD, đấu Boss và mã nguồn JS.
   - Hệ thống Tạo & Giải Mê Cung (*Maze Solver & Generator* — Cấu trúc dữ liệu & Giải thuật BFS vs DFS) kèm ảnh chụp giao diện thực tế và bảng so sánh đối đầu.
-  - Sản phẩm MV nhạc bằng Krita & Synthesizer V.
 - **Triết lý sống**: Quan điểm công việc và quan điểm sống thích nghi chủ động.
 - **Liên hệ**: Số điện thoại và email kèm nút sao chép nhanh.
 
